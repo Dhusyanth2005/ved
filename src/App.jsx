@@ -1,0 +1,617 @@
+import { useState, useEffect } from "react";
+
+/* ---------- Images (Unsplash placeholders: replace the URLs later) ---------- */
+const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+const HERO_SLIDES = [
+  { src: U("photo-1522202176988-66273c2fd55f", 900), label: "Practical classroom learning" },
+  { src: U("photo-1531482615713-2afd69097998", 900), label: "Soft skills & communication" },
+  { src: U("photo-1556761175-5973dc0f32e7", 900), label: "Corporate upskilling workshops" },
+  { src: U("photo-1509062522246-3755977927d7", 900), label: "Campus programmes with universities" },
+];
+const IMG = {
+  hero: U("photo-1522202176988-66273c2fd55f"),
+  about: U("photo-1524178232363-1fb2b075b655"),
+  corporate: U("photo-1556761175-5973dc0f32e7", 800),
+  scheme: U("photo-1509062522246-3755977927d7", 800),
+  soft: U("photo-1531482615713-2afd69097998", 800),
+  entre: U("photo-1521737711867-e3b97375f902", 800),
+  career: U("photo-1573164713714-d95e436ab8d6", 800),
+  logistics: U("photo-1494412574643-ff11b0a5c1c3", 800),
+  warehouse: U("photo-1586528116311-ad8dd3c8310d", 800),
+  travel: U("photo-1488646953014-85cb44e25828", 800),
+  digital: U("photo-1498050108023-c5249f4df085", 800),
+  cta: U("photo-1523240795612-9a054b0db644", 1400),
+};
+
+/* ---------- Content ---------- */
+const SERVICES = [
+  { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: IMG.corporate },
+  { t: "Government scheme implementation", d: "End-to-end delivery of state and national skilling programmes, from enrolment to final reporting.", pts: ["Student mobilisation and batch planning", "Trainer deployment and attendance tracking", "Assessment, documentation and reports"], img: IMG.scheme },
+  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: IMG.soft },
+  { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: IMG.entre },
+  { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: IMG.career },
+];
+
+const PROGRAMS = [
+  { t: "Logistics & supply chain", d: "How goods move from factory to customer: warehousing, transport and documentation.", img: IMG.warehouse },
+  { t: "Freight forwarding & EXIM documentation", d: "Export-import procedures, shipping paperwork and cargo handling.", img: IMG.logistics },
+  { t: "Tourist & travel guide", d: "Itinerary planning, guest handling and destination storytelling.", img: IMG.travel },
+  { t: "Digital & technical skills", d: "Industry-aligned technical courses delivered with corporate partners.", img: IMG.digital },
+];
+
+const STEPS = [
+  ["Enrol", "Share your details and pick a programme that fits your degree and goals."],
+  ["Learn", "Trainers with industry experience teach in your own campus or at our partner centres."],
+  ["Practise", "Case work, mock documentation and presentations replace passive lectures."],
+  ["Get placed", "Counselling and employer introductions turn your certificate into a job."],
+];
+
+const VALUES = [
+  ["Integrity", "We uphold the highest standards of transparency and ethics."],
+  ["Inclusivity", "We believe in equal opportunities for all."],
+  ["Excellence", "We strive for superior quality in training and service delivery."],
+  ["Innovation", "We embrace modern methods and technologies in skill development."],
+];
+
+const MILESTONES = [
+  { y: "2022", p: ["Logistics project for universities", "MSU, MKU, MTU, BRU, TVU and more"] },
+  { y: "2023", p: ["Logistics project for universities", "MSU, MKU, MTU, BRU, TVU and more"] },
+  { y: "2024", p: ["Logistics project for universities", "MSU, MKU, MTU, BRU, TVU and more"] },
+  { y: "2025", p: ["Arts: HCL-GUVI, HCL, SCOPIK", "Engineering: HCL-GUVI, TCIL and more"] },
+];
+
+const PARTNERS = [
+  { n: "Naan Mudhalvan", tag: "Government of Tamil Nadu" },
+  { n: "HCL", tag: "Industry partner" },
+  { n: "GUVI", tag: "Learning partner" },
+  { n: "SCOPIK", tag: "Industry partner" },
+  { n: "TCIL", tag: "Industry partner" },
+  { n: "TN Skill", tag: "Skilling initiative" },
+];
+const UNIS = ["MSU", "MKU", "MTU", "BRU", "TVU"];
+
+const ICONS = [
+  "M3 7h18v12H3zM9 7V5h6v2M3 12h18",
+  "M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18",
+  "M4 5h16v11H9l-5 4z",
+  "M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V15h8v-1.5A6 6 0 0012 3z",
+  "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+];
+const Icon = ({ i, className = "" }) => (
+  <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[i]} /></svg>
+);
+
+function Mark({ name, tag }) {
+  return (
+    <div className="card flex items-center gap-4 rounded-2xl py-3 pl-4 pr-8 shadow-sm">
+      <span className="bg-soft bd-line flex h-11 w-11 shrink-0 rotate-45 items-center justify-center rounded-xl border">
+        <span className="font-display t-brand -rotate-45 text-sm font-extrabold">{name.slice(0, name.length > 4 ? 2 : 1)}</span>
+      </span>
+      <span className="whitespace-nowrap leading-tight">
+        <span className="font-display t-ink block text-lg font-bold">{name}</span>
+        <span className="t-muted block text-xs">{tag}</span>
+      </span>
+    </div>
+  );
+}
+
+function Marquee({ items, reverse, speed = 40 }) {
+  const row = [...items, ...items, ...items, ...items];
+  return (
+    <div className="marquee-mask overflow-hidden">
+      <div className={`marquee flex w-max gap-5 pr-5 ${reverse ? "marquee-rev" : ""}`} style={{ animationDuration: `${speed}s` }}>
+        {row.map((m, i) => <Mark key={i} name={m.name || m.n} tag={m.tag} />)}
+      </div>
+    </div>
+  );
+}
+
+const PROGRAM_OPTIONS = [...PROGRAMS.map((p) => p.t), "Soft skills & personality development", "Entrepreneurship development", "Career counselling & placement", "Other"];
+
+const EMPTY = { name: "", dob: "", gender: "", phone: "", email: "", college: "", degree: "", year: "", city: "", program: "", message: "" };
+
+/* ---------- Small pieces ---------- */
+const Logo = ({ className = "h-10 w-10" }) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+    <path d="M24 12 L24 40 L6 36 L6 8 Z" fill="#2a3fd1" />
+    <path d="M24 12 L24 40 L42 36 L42 8 Z" fill="#4a63f0" />
+    <path d="M28 17h10M28 22h10M28 27h10M28 32h10M10 17h10M10 22h10M10 27h10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M24 2l1.6 3.4L29 7l-3.4 1.6L24 12l-1.6-3.4L19 7l3.4-1.6z" fill="#d89a3a" />
+  </svg>
+);
+
+function Img({ src, alt = "", className = "" }) {
+  const [bad, setBad] = useState(false);
+  return (
+    <div className={`bg-soft overflow-hidden ${className}`}>
+      {!bad && <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />}
+    </div>
+  );
+}
+
+const Heading = ({ title, text, center }) => (
+  <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <h2 className="font-display t-ink text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
+    {text && <p className="t-muted mt-3 text-lg leading-relaxed">{text}</p>}
+  </div>
+);
+
+function Field({ label, error, children }) {
+  return (
+    <label className="block">
+      <span className="t-ink mb-1 block text-sm font-medium">{label}</span>
+      {children}
+      {error && <span className="mt-1 block text-xs text-rose-500">{error}</span>}
+    </label>
+  );
+}
+
+/* Hero photos as a fanned card deck: the top card swipes away and drops to the back */
+function HeroStack({ slides, interval = 4200 }) {
+  const [n, setN] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const L = slides.length;
+
+  useEffect(() => {
+    if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let t;
+    const id = setInterval(() => {
+      setLeaving(true);
+      t = setTimeout(() => { setN((v) => v + 1); setLeaving(false); }, 700);
+    }, interval);
+    return () => { clearInterval(id); clearTimeout(t); };
+  }, [interval, paused]);
+
+  return (
+    <div className="relative mx-auto aspect-[5/6] w-full max-w-md md:ml-auto md:mr-0" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {/* decorative shapes */}
+      <div className="bg-goldsoft absolute -right-3 -top-4 h-36 w-36 rotate-12 rounded-[2rem]" />
+      <div className="bd-line absolute -bottom-4 right-6 h-24 w-24 rotate-12 rounded-3xl border-2" />
+
+      {slides.map((sl, i) => {
+        const p = (((i - n) % L) + L) % L;
+        const out = p === 0 && leaving;
+        const transform = out
+          ? "translate(95%, -6%) rotate(16deg)"
+          : `translate(${p * 11}%, ${-p * 2.5}%) scale(${1 - p * 0.05}) rotate(${p * 3.5}deg)`;
+        return (
+          <div
+            key={i}
+            className="absolute bottom-0 left-0 h-[92%] w-[76%] overflow-hidden rounded-[2rem] rounded-tr-[5rem] shadow-2xl ring-4"
+            style={{
+              "--tw-ring-color": "var(--surface)",
+              transform,
+              opacity: out ? 0 : 1,
+              zIndex: L - p,
+              filter: `brightness(${1 - p * 0.1})`,
+              transformOrigin: "bottom left",
+              transition: p === L - 1 && !out ? "transform 0s, opacity .5s, filter .7s" : "transform .7s cubic-bezier(.3,.8,.3,1), opacity .6s ease, filter .7s",
+            }}
+          >
+            <Img src={sl.src} alt={sl.label} className="h-full w-full" />
+            <div className="absolute inset-x-0 bottom-0 p-5 pt-16 text-white" style={{ background: "linear-gradient(to top, rgba(8,14,32,.85), transparent)" }}>
+              <p className="font-display text-lg font-bold leading-snug">{sl.label}</p>
+            </div>
+          </div>
+        );
+      })}
+
+      <div className="card absolute -left-3 bottom-24 z-20 hidden max-w-[12rem] rounded-2xl p-4 shadow-xl sm:block">
+        <p className="font-display t-ink text-sm font-bold">Training partner</p>
+        <p className="text-xs">Naan Mudhalvan, Government of Tamil Nadu</p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Apply modal ---------- */
+function ApplyModal({ open, onClose, defaultProgram }) {
+  const [f, setF] = useState(EMPTY);
+  const [err, setErr] = useState({});
+  const [done, setDone] = useState(null);
+
+  useEffect(() => {
+    if (open) { setF({ ...EMPTY, program: defaultProgram || "" }); setErr({}); setDone(null); }
+  }, [open, defaultProgram]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
+
+  const submit = (ev) => {
+    ev.preventDefault();
+    const e = {};
+    if (f.name.trim().length < 2) e.name = "Enter your full name.";
+    if (!f.dob) e.dob = "Select your date of birth.";
+    if (!f.gender) e.gender = "Select one option.";
+    if (!/^[6-9]\d{9}$/.test(f.phone.replace(/\s|-/g, ""))) e.phone = "Enter a 10-digit Indian mobile number.";
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = "Enter a valid email address.";
+    if (f.college.trim().length < 2) e.college = "Enter your college or university.";
+    if (!f.degree.trim()) e.degree = "Enter your degree or course.";
+    if (!f.year) e.year = "Select your year.";
+    if (!f.program) e.program = "Choose a programme.";
+    setErr(e);
+    if (Object.keys(e).length) return;
+    // TODO: send `f` to your backend / Google Sheet / email service here.
+    console.log("Application:", f);
+    setDone(f);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+      <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="bg-surface bd-line relative flex max-h-[94vh] w-full flex-col overflow-hidden rounded-t-3xl border shadow-2xl sm:max-w-2xl sm:rounded-3xl">
+        <div className="bd-line bg-soft flex items-start justify-between border-b px-6 py-5">
+          <div>
+            <h2 id="apply-title" className="font-display t-ink text-xl font-bold">{done ? "Application received" : "Apply for a programme"}</h2>
+            <p className="t-muted mt-0.5 text-sm">{done ? "Our team will contact you shortly." : "Fill in your details and we will get in touch."}</p>
+          </div>
+          <button onClick={onClose} aria-label="Close" className="t-muted hover:t-ink rounded-full p-2 focus:outline-none focus:ring-4 ring-brand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        {done ? (
+          <div className="overflow-y-auto px-6 py-10 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+            </div>
+            <p className="t-muted">Thank you, <b className="t-ink">{done.name}</b>. We have noted your interest in <b className="t-ink">{done.program}</b> and will reach you on <b className="t-ink">{done.phone}</b> or <b className="t-ink">{done.email}</b>.</p>
+            <button onClick={onClose} className="btn mt-6">Close</button>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
+            <div className="grid flex-1 gap-4 overflow-y-auto px-6 py-6 sm:grid-cols-2">
+              <Field label="Full name" error={err.name}><input className="field" value={f.name} onChange={set("name")} placeholder="As on your certificate" autoFocus /></Field>
+              <Field label="Date of birth" error={err.dob}><input type="date" className="field" value={f.dob} onChange={set("dob")} /></Field>
+              <Field label="Gender" error={err.gender}>
+                <select className="field" value={f.gender} onChange={set("gender")}><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+              </Field>
+              <Field label="Mobile number" error={err.phone}><input type="tel" inputMode="numeric" className="field" value={f.phone} onChange={set("phone")} placeholder="98765 43210" /></Field>
+              <Field label="Email" error={err.email}><input type="email" className="field" value={f.email} onChange={set("email")} placeholder="you@example.com" /></Field>
+              <Field label="City / District"><input className="field" value={f.city} onChange={set("city")} placeholder="e.g. Madurai" /></Field>
+              <Field label="College / University" error={err.college}><input className="field" value={f.college} onChange={set("college")} /></Field>
+              <Field label="Degree / Course" error={err.degree}><input className="field" value={f.degree} onChange={set("degree")} placeholder="e.g. B.Com, B.E. Mechanical" /></Field>
+              <Field label="Year of study" error={err.year}>
+                <select className="field" value={f.year} onChange={set("year")}><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Graduated</option></select>
+              </Field>
+              <Field label="Programme" error={err.program}>
+                <select className="field" value={f.program} onChange={set("program")}><option value="">Select</option>{PROGRAM_OPTIONS.map((p) => <option key={p}>{p}</option>)}</select>
+              </Field>
+              <div className="sm:col-span-2"><Field label="Anything we should know? (optional)"><textarea rows={3} className="field" value={f.message} onChange={set("message")} /></Field></div>
+            </div>
+            <div className="bd-line bg-soft flex items-center justify-end gap-3 border-t px-6 py-4">
+              <button type="button" onClick={onClose} className="t-muted hover:t-ink rounded-xl px-4 py-2.5 text-sm font-medium">Cancel</button>
+              <button type="submit" className="btn">Submit application</button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Page ---------- */
+export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const s = localStorage.getItem("ved-theme");
+      if (s) return s;
+    } catch (e) {}
+    return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+  const [open, setOpen] = useState(false);
+  const [program, setProgram] = useState("");
+  const apply = (p = "") => { setProgram(p); setOpen(true); };
+  const toggle = () => setTheme((t) => {
+    const n = t === "dark" ? "light" : "dark";
+    try { localStorage.setItem("ved-theme", n); } catch (e) {}
+    return n;
+  });
+  const dark = theme === "dark";
+
+  return (
+    <div data-theme={theme} className="bg-app t-muted font-body min-h-screen antialiased transition-colors duration-300">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap');
+        [data-theme=light]{--bg:#f6f8fc;--surface:#ffffff;--soft:#eaf0fb;--ink:#0f1b3d;--muted:#506080;--line:#dfe6f2;--brand:#2a3fd1;--brand-ink:#ffffff;--gold:#a8680f;--goldsoft:#fbf0dc}
+        [data-theme=dark]{--bg:#0a1020;--surface:#111a30;--soft:#16223f;--ink:#eaf0ff;--muted:#a1afcd;--line:#223256;--brand:#7a8fff;--brand-ink:#0a1020;--gold:#e8b765;--goldsoft:#2b2315}
+        .font-display{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+        .font-body{font-family:'Figtree',system-ui,sans-serif}
+        .bg-app{background:var(--bg)} .bg-surface{background:var(--surface)} .bg-soft{background:var(--soft)} .bg-goldsoft{background:var(--goldsoft)}
+        .t-ink{color:var(--ink)} .t-muted{color:var(--muted)} .t-brand{color:var(--brand)} .t-gold{color:var(--gold)}
+        .bd-line{border-color:var(--line)} .ring-brand:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 30%,transparent)}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.875rem;background:var(--brand);color:var(--brand-ink);padding:.7rem 1.4rem;font-weight:600;font-size:.95rem;transition:filter .2s,transform .2s}
+        .btn:hover{filter:brightness(1.08)} .btn:focus-visible{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+        .btn-shine{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;cursor:pointer;border-radius:9999px;border:3px solid #ffffff4d;background:var(--brand);color:var(--brand-ink);padding:.5rem 1.25rem;font-size:15px;font-weight:700;box-shadow:0 10px 20px rgba(0,0,0,.2);transition:all .3s ease-in-out;outline:none;white-space:nowrap}
+        .btn-shine .icon{width:22px;height:22px;transition:all .3s ease-in-out}
+        .btn-shine:hover{transform:scale(1.05);border-color:#fff9}
+        .btn-shine:hover .icon{transform:translateX(4px)}
+        .btn-shine:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 40%,transparent)}
+        .btn-shine::before{content:"";position:absolute;top:0;left:-100px;width:100px;height:100%;opacity:.6;background-image:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
+        .btn-shine:hover::before{animation:shine 1.5s ease-out infinite}
+        @keyframes shine{0%{left:-100px}60%{left:100%}to{left:100%}}
+        @media (prefers-reduced-motion:reduce){.btn-shine:hover::before{animation:none}.btn-shine:hover{transform:none}}
+        .btn-ghost{display:inline-flex;align-items:center;border-radius:.875rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.7rem 1.4rem;font-weight:600;font-size:.95rem}
+        .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+        .field{width:100%;border-radius:.75rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:.6rem .85rem;font-size:.9rem;outline:none}
+        .field:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
+        .card{background:var(--surface);border:1px solid var(--line)}
+        @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        .marquee{animation:marquee 28s linear infinite} .marquee:hover{animation-play-state:paused} .marquee-rev{animation-direction:reverse}
+        .marquee-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+        @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+        html{scroll-behavior:smooth} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+        .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both} .rise2{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+        @media (prefers-reduced-motion:reduce){.rise,.rise2{animation:none}}
+      `}</style>
+
+      {/* Nav */}
+      <header className="bd-line sticky top-0 z-40 border-b backdrop-blur" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+          <a href="#top" className="flex items-center gap-2.5">
+            <Logo />
+            <span className="font-display leading-tight">
+              <span className="t-gold block text-lg font-extrabold">VED Agency</span>
+              <span className="t-muted block text-xs font-medium">Skill Development</span>
+            </span>
+          </a>
+          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+            {[["About", "#about"], ["Services", "#services"], ["Programmes", "#programs"], ["Journey", "#journey"], ["Contact", "#contact"]].map(([l, h]) => (
+              <a key={h} href={h} className="t-muted hover:t-brand">{l}</a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="card t-ink flex h-10 w-10 items-center justify-center rounded-full ring-brand focus:outline-none">
+              {dark ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+              )}
+            </button>
+            <button onClick={() => apply()} className="btn-shine">
+              Apply now
+              <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-60 blur-3xl" style={{ background: "var(--soft)" }} />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 md:grid-cols-12 md:py-24">
+          <div className="rise md:col-span-6">
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-4 py-1.5 text-sm font-semibold">Skill development agency, Tamil Nadu</p>
+            <h1 className="font-display t-ink mt-6 text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+              Training that gets graduates ready for the job they want.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              We bring practical, industry-relevant training to universities, colleges and companies, so education and employment finally speak the same language.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button onClick={() => apply()} className="btn">Apply for a programme</button>
+              <a href="#programs" className="btn-ghost">Explore programmes</a>
+            </div>
+            <p className="mt-8 text-sm">For youth, women and working professionals.</p>
+          </div>
+
+          <div className="rise2 relative md:col-span-6">
+            <HeroStack slides={HERO_SLIDES} />
+          </div>
+        </div>
+
+      </section>
+
+      {/* Partners marquee */}
+      <section aria-label="Partners" className="bd-line bg-surface relative overflow-hidden border-y py-14">
+        <div className="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5">
+          <Heading title="Trusted by institutions and industry" />
+          <p className="t-muted max-w-sm text-sm">Government programmes, leading companies and state universities we have delivered with.</p>
+        </div>
+        <div className="space-y-5">
+          <Marquee items={PARTNERS} speed={38} />
+          <Marquee items={UNIS.map((n) => ({ n, tag: "University partner" })).map(({ n, tag }) => ({ name: n, tag }))} reverse speed={34} />
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="mx-auto max-w-6xl px-5 py-20">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <Img src={IMG.about} alt="Lecture hall" className="aspect-[4/3] w-full rounded-[2.5rem] rounded-tl-[6rem] shadow-xl" />
+          <div>
+            <Heading title="We close the gap between the classroom and the workplace" text="Many graduates finish a degree without ever touching the tools, documents or conversations their first job demands. VED Agency builds that missing layer: short, practical training aligned with national and global labour market demand." />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="card rounded-2xl p-5">
+                <h3 className="font-display t-brand text-lg font-bold">Vision</h3>
+                <p className="mt-2 text-sm leading-relaxed">A leading catalyst for sustainable skill development, enabling a skilled, confident and job-ready workforce.</p>
+              </div>
+              <div className="card rounded-2xl p-5">
+                <h3 className="font-display t-gold text-lg font-bold">Mission</h3>
+                <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed">
+                  <li>Market-driven training for youth, women and professionals.</li>
+                  <li>Partnerships with government and private sector.</li>
+                  <li>Entrepreneurship and self-reliance through education.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="bg-soft py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Heading title="What we do" text="Five service lines, one aim: people who can do the work on day one." />
+          <div className="mt-10 grid auto-rows-[minmax(15rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            {/* 1: large image tile */}
+            <article className="relative flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-[2rem] sm:col-span-2 lg:row-span-2">
+              <Img src={SERVICES[0].img} alt="" className="absolute inset-0 h-full w-full" />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(8,14,32,.92) 30%, rgba(8,14,32,.15))" }} />
+              <div className="relative p-7 text-white">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur"><Icon i={0} /></span>
+                <h3 className="font-display text-2xl font-bold">{SERVICES[0].t}</h3>
+                <p className="mt-2 max-w-md text-sm text-slate-200">{SERVICES[0].d}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">{SERVICES[0].pts.map((p) => <li key={p} className="rounded-full bg-white/15 px-3 py-1 text-xs backdrop-blur">{p}</li>)}</ul>
+              </div>
+            </article>
+
+            {/* 2: wide split tile */}
+            <article className="card flex overflow-hidden rounded-[2rem] sm:col-span-2">
+              <div className="flex flex-1 flex-col p-6">
+                <span className="bg-goldsoft t-gold mb-3 flex h-11 w-11 items-center justify-center rounded-xl"><Icon i={1} /></span>
+                <h3 className="font-display t-ink text-lg font-bold leading-snug">{SERVICES[1].t}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed">{SERVICES[1].d}</p>
+              </div>
+              <Img src={SERVICES[1].img} alt="" className="hidden w-2/5 shrink-0 sm:block" />
+            </article>
+
+            {/* 3 + 4: small tiles */}
+            <article className="card flex flex-col rounded-[2rem] p-6">
+              <span className="bg-soft t-brand mb-3 flex h-11 w-11 items-center justify-center rounded-xl"><Icon i={2} /></span>
+              <h3 className="font-display t-ink text-lg font-bold leading-snug">{SERVICES[2].t}</h3>
+              <p className="mt-2 text-sm leading-relaxed">{SERVICES[2].d}</p>
+            </article>
+            <article className="bg-goldsoft bd-line flex flex-col rounded-[2rem] border p-6">
+              <span className="card t-gold mb-3 flex h-11 w-11 items-center justify-center rounded-xl"><Icon i={3} /></span>
+              <h3 className="font-display t-ink text-lg font-bold leading-snug">{SERVICES[3].t}</h3>
+              <p className="mt-2 text-sm leading-relaxed">{SERVICES[3].d}</p>
+            </article>
+
+            {/* 5: wide image tile */}
+            <article className="relative flex flex-col justify-end overflow-hidden rounded-[2rem] sm:col-span-2">
+              <Img src={SERVICES[4].img} alt="" className="absolute inset-0 h-full w-full" />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(8,14,32,.9) 40%, rgba(8,14,32,.2))" }} />
+              <div className="relative p-7 text-white">
+                <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur"><Icon i={4} /></span>
+                <h3 className="font-display text-xl font-bold">{SERVICES[4].t}</h3>
+                <p className="mt-2 max-w-sm text-sm text-slate-200">{SERVICES[4].d}</p>
+              </div>
+            </article>
+
+            {/* 6: CTA tile */}
+            <article className="flex flex-col justify-between rounded-[2rem] p-7 sm:col-span-2" style={{ background: "var(--brand)", color: "var(--brand-ink)" }}>
+              <div>
+                <h3 className="font-display text-2xl font-bold leading-tight">Not sure which service fits?</h3>
+                <p className="mt-2 max-w-md text-sm opacity-90">Share a few details and our team will recommend the right programme for your students, staff or institution.</p>
+              </div>
+              <button onClick={() => apply()} className="mt-6 self-start rounded-2xl px-6 py-3 text-sm font-semibold" style={{ background: "var(--brand-ink)", color: "var(--brand)" }}>Talk to us</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Programmes */}
+      <section id="programs" className="mx-auto max-w-6xl px-5 py-20">
+        <Heading title="Programmes students can join" text="Choose a track, apply in two minutes, and we will confirm your batch." />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {PROGRAMS.map((p) => (
+            <article key={p.t} className="card flex overflow-hidden rounded-3xl">
+              <Img src={p.img} alt={p.t} className="hidden w-40 shrink-0 sm:block" />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display t-ink text-lg font-bold">{p.t}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed">{p.d}</p>
+                <button onClick={() => apply(p.t)} className="btn mt-4 self-start">Apply</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-soft py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Heading title="How it works" center />
+          <ol className="mt-12 grid gap-6 md:grid-cols-4">
+            {STEPS.map(([t, d], i) => (
+              <li key={t} className="card relative rounded-3xl p-6">
+                <span className="font-display bg-goldsoft t-gold flex h-10 w-10 items-center justify-center rounded-xl text-lg font-extrabold">{i + 1}</span>
+                <h3 className="font-display t-ink mt-4 text-lg font-bold">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Journey */}
+      <section id="journey" className="mx-auto max-w-6xl px-5 py-20">
+        <Heading title="Our journey" text="Four years of delivering Naan Mudhalvan projects, from university logistics courses to arts and engineering programmes with industry partners." />
+        <ol className="relative mt-12 grid gap-6 md:grid-cols-4">
+          <div className="bd-line absolute left-0 right-0 top-6 hidden border-t md:block" />
+          {MILESTONES.map((m) => (
+            <li key={m.y} className="relative">
+              <span className="font-display relative z-10 flex h-12 min-w-[4.5rem] items-center justify-center rounded-2xl px-3 text-lg font-bold shadow-lg" style={{ background: "var(--brand)", color: "var(--brand-ink)", width: "fit-content" }}>{m.y}</span>
+              <div className="card mt-4 rounded-2xl p-5">
+                <p className="t-gold text-sm font-semibold">Naan Mudhalvan projects</p>
+                <ul className="mt-2 space-y-1 text-sm">{m.p.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Values */}
+      <section className="bg-soft py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Heading title="What we stand for" />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map(([t, d]) => (
+              <div key={t} className="card rounded-2xl p-6">
+                <h3 className="font-display t-ink text-lg font-bold">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA + Contact */}
+      <section id="contact" className="mx-auto max-w-6xl px-5 py-20">
+        <div className="relative overflow-hidden rounded-[2.5rem]">
+          <Img src={IMG.cta} alt="" className="absolute inset-0 h-full w-full" />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(10,16,32,.92) 35%, rgba(10,16,32,.55))" }} />
+          <div className="relative grid gap-10 p-8 text-white md:grid-cols-2 md:p-14">
+            <div>
+              <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ready to build skills that employers look for?</h2>
+              <p className="mt-4 text-slate-200">Tell us about yourself or your institution and we will plan the right programme.</p>
+              <button onClick={() => apply()} className="mt-7 inline-flex rounded-2xl bg-white px-7 py-3 font-semibold text-slate-900 hover:bg-slate-100">Apply now</button>
+            </div>
+            <dl className="space-y-4 rounded-3xl border border-white/20 bg-white/10 p-6 text-sm backdrop-blur">
+              <div>
+                <dt className="font-semibold">Email</dt>
+                <dd><a className="underline-offset-2 hover:underline" href="mailto:veera.ved444@gmail.com">veera.ved444@gmail.com</a></dd>
+                <dd><a className="underline-offset-2 hover:underline" href="mailto:veera.balumvb@gmail.com">veera.balumvb@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Call us</dt>
+                <dd><a className="hover:underline" href="tel:+917010764587">+91 70107 64587</a></dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Registration</dt>
+                <dd>GST: 33ATZPV3984E1ZU</dd>
+                <dd>Udyam: UDYAM-TN-32-0076774</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bd-line border-t py-6 text-center text-sm">
+        © {new Date().getFullYear()} VED Agency, Skill Development. All rights reserved.
+      </footer>
+
+      <ApplyModal open={open} onClose={() => setOpen(false)} defaultProgram={program} />
+    </div>
+  );
+}
