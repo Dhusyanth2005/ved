@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import logoLight from "./assets/logo.png";
+import logoDark from "./assets/logo-dark.png";
+import StaggeredMenu from "./StaggeredMenu";
 
 /* ---------- Images (Unsplash placeholders: replace the URLs later) ---------- */
 const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -108,16 +111,30 @@ function Marquee({ items, reverse, speed = 40 }) {
 
 const PROGRAM_OPTIONS = [...PROGRAMS.map((p) => p.t), "Soft skills & personality development", "Entrepreneurship development", "Career counselling & placement", "Other"];
 
+const MENU_ITEMS = [
+  { label: "About", ariaLabel: "About VED Agency", link: "#about" },
+  { label: "Services", ariaLabel: "Our training services", link: "#services" },
+  { label: "Programmes", ariaLabel: "Training programmes", link: "#programs" },
+  { label: "Journey", ariaLabel: "Our journey and milestones", link: "#journey" },
+  { label: "Contact", ariaLabel: "Contact us", link: "#contact" },
+];
+
+const SOCIAL_ITEMS = [
+  { label: "+91 70107 64587", link: "tel:+917010764587" },
+  { label: "veera.ved444@gmail.com", link: "mailto:veera.ved444@gmail.com" },
+  { label: "veera.balumvb@gmail.com", link: "mailto:veera.balumvb@gmail.com" },
+  { label: "Tamil Nadu, India", link: "#contact" },
+];
+
 const EMPTY = { name: "", dob: "", gender: "", phone: "", email: "", college: "", degree: "", year: "", city: "", program: "", message: "" };
 
 /* ---------- Small pieces ---------- */
-const Logo = ({ className = "h-10 w-10" }) => (
-  <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-    <path d="M24 12 L24 40 L6 36 L6 8 Z" fill="#2a3fd1" />
-    <path d="M24 12 L24 40 L42 36 L42 8 Z" fill="#4a63f0" />
-    <path d="M28 17h10M28 22h10M28 27h10M28 32h10M10 17h10M10 22h10M10 27h10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M24 2l1.6 3.4L29 7l-3.4 1.6L24 12l-1.6-3.4L19 7l3.4-1.6z" fill="#d89a3a" />
-  </svg>
+const Logo = ({ dark = false, className = "h-9 w-auto object-contain sm:h-10" }) => (
+  <img
+    src={dark ? logoDark : logoLight}
+    alt="VED Agency - Skill Development"
+    className={className}
+  />
 );
 
 function Img({ src, alt = "", className = "" }) {
@@ -207,13 +224,19 @@ function HeroStack({ slides, interval = 4200 }) {
 
 /* ---------- Apply modal ---------- */
 function ApplyModal({ open, onClose, defaultProgram }) {
-  const [f, setF] = useState(EMPTY);
+  const [f, setF] = useState(() => ({ ...EMPTY, program: defaultProgram || "" }));
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
+  const [prevOpen, setPrevOpen] = useState(open);
 
-  useEffect(() => {
-    if (open) { setF({ ...EMPTY, program: defaultProgram || "" }); setErr({}); setDone(null); }
-  }, [open, defaultProgram]);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setF({ ...EMPTY, program: defaultProgram || "" });
+      setErr({});
+      setDone(null);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -305,7 +328,9 @@ export default function App() {
     try {
       const s = localStorage.getItem("ved-theme");
       if (s) return s;
-    } catch (e) {}
+    } catch {
+      /* ignore localStorage access errors */
+    }
     return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
   const [open, setOpen] = useState(false);
@@ -313,7 +338,11 @@ export default function App() {
   const apply = (p = "") => { setProgram(p); setOpen(true); };
   const toggle = () => setTheme((t) => {
     const n = t === "dark" ? "light" : "dark";
-    try { localStorage.setItem("ved-theme", n); } catch (e) {}
+    try {
+      localStorage.setItem("ved-theme", n);
+    } catch {
+      /* ignore localStorage write errors */
+    }
     return n;
   });
   const dark = theme === "dark";
@@ -355,39 +384,69 @@ export default function App() {
         @media (prefers-reduced-motion:reduce){.rise,.rise2{animation:none}}
       `}</style>
 
-      {/* Nav */}
-      <header className="bd-line sticky top-0 z-40 border-b backdrop-blur" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="flex items-center gap-2.5">
-            <Logo />
-            <span className="font-display leading-tight">
-              <span className="t-gold block text-lg font-extrabold">VED Agency</span>
-              <span className="t-muted block text-xs font-medium">Skill Development</span>
-            </span>
+      {/* Nav with Staggered Menu */}
+      <StaggeredMenu
+        position="right"
+        isFixed={true}
+        items={MENU_ITEMS}
+        socialItems={SOCIAL_ITEMS}
+        displaySocials={true}
+        displayItemNumbering={true}
+        colors={dark ? ["#16223f", "#2b2315", "#2a3fd1"] : ["#dfe6f2", "#fbf0dc", "#2a3fd1"]}
+        accentColor={dark ? "#7a8fff" : "#2a3fd1"}
+        menuButtonColor={dark ? "#eaf0ff" : "#0f1b3d"}
+        openMenuButtonColor={dark ? "#eaf0ff" : "#0f1b3d"}
+        onApply={() => apply()}
+        applyButtonText="Apply for a programme"
+        logoNode={
+          <a
+            href="#top"
+            className="flex items-center py-1 transition-opacity hover:opacity-90"
+            aria-label="VED Agency - Skill Development"
+          >
+            <Logo dark={dark} />
           </a>
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-            {[["About", "#about"], ["Services", "#services"], ["Programmes", "#programs"], ["Journey", "#journey"], ["Contact", "#contact"]].map(([l, h]) => (
-              <a key={h} href={h} className="t-muted hover:t-brand">{l}</a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <button onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="card t-ink flex h-10 w-10 items-center justify-center rounded-full ring-brand focus:outline-none">
+        }
+        headerRight={
+          <>
+            <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+              {MENU_ITEMS.map((it) => (
+                <a key={it.link} href={it.link} className="t-muted hover:t-brand font-medium">
+                  {it.label}
+                </a>
+              ))}
+            </nav>
+            <button
+              onClick={toggle}
+              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+              className="card t-ink flex h-9 w-9 items-center justify-center rounded-full ring-brand focus:outline-none"
+            >
               {dark ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
               ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+                </svg>
               )}
             </button>
-            <button onClick={() => apply()} className="btn-shine">
+            <button
+              onClick={() => apply()}
+              className="btn-shine sm-nav-apply-btn"
+            >
               Apply now
-              <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </button>
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       {/* Hero */}
-      <section id="top" className="relative overflow-hidden">
+      <section id="top" className="relative overflow-hidden pt-16 sm:pt-20">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-60 blur-3xl" style={{ background: "var(--soft)" }} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 md:grid-cols-12 md:py-24">
           <div className="rise md:col-span-6">
@@ -607,8 +666,11 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="bd-line border-t py-6 text-center text-sm">
-        © {new Date().getFullYear()} VED Agency, Skill Development. All rights reserved.
+      <footer className="bd-line border-t py-8 text-center text-sm">
+        <div className="mx-auto flex flex-col items-center gap-3">
+          <Logo dark={dark} className="h-8 w-auto object-contain opacity-90 transition-opacity hover:opacity-100" />
+          <p>© {new Date().getFullYear()} VED Agency, Skill Development. All rights reserved.</p>
+        </div>
       </footer>
 
       <ApplyModal open={open} onClose={() => setOpen(false)} defaultProgram={program} />
