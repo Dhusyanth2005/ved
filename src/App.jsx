@@ -272,48 +272,106 @@ function ApplyModal({ open, onClose, defaultProgram }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="apply-title">
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="bg-surface bd-line relative flex max-h-[94vh] w-full flex-col overflow-hidden rounded-t-3xl border shadow-2xl sm:max-w-2xl sm:rounded-3xl">
-        <div className="bd-line bg-soft flex items-start justify-between border-b px-6 py-5">
+
+      <div className="bg-surface bd-line relative flex h-[95dvh] w-full flex-col overflow-hidden rounded-t-3xl border-0 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl sm:border">
+
+        {/* Drag handle — mobile only */}
+        <div className="flex justify-center pt-3 pb-1 sm:hidden" aria-hidden="true">
+          <div className="h-1 w-10 rounded-full bg-slate-300/60" />
+        </div>
+
+        {/* Header */}
+        <div className="flex items-center justify-between border-b bd-line px-5 py-4 sm:px-6 sm:py-5">
           <div>
-            <h2 id="apply-title" className="font-display t-ink text-xl font-bold">{done ? "Application received" : "Apply for a programme"}</h2>
-            <p className="t-muted mt-0.5 text-sm">{done ? "Our team will contact you shortly." : "Fill in your details and we will get in touch."}</p>
+            <h2 id="apply-title" className="font-display t-ink text-lg font-bold sm:text-xl">
+              {done ? "Application received" : "Apply for a programme"}
+            </h2>
+            <p className="t-muted mt-0.5 text-xs sm:text-sm">
+              {done ? "Our team will contact you shortly." : "Fill in your details and we will get in touch."}
+            </p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="t-muted hover:t-ink rounded-full p-2 focus:outline-none focus:ring-4 ring-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="t-muted hover:t-ink ml-3 shrink-0 rounded-full p-2 focus:outline-none focus:ring-4 ring-brand"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 
         {done ? (
           <div className="overflow-y-auto px-6 py-10 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12l5 5L20 7" />
+              </svg>
             </div>
-            <p className="t-muted">Thank you, <b className="t-ink">{done.name}</b>. We have noted your interest in <b className="t-ink">{done.program}</b> and will reach you on <b className="t-ink">{done.phone}</b> or <b className="t-ink">{done.email}</b>.</p>
+            <p className="t-muted">
+              Thank you, <b className="t-ink">{done.name}</b>. We have noted your interest in{" "}
+              <b className="t-ink">{done.program}</b> and will reach you on{" "}
+              <b className="t-ink">{done.phone}</b> or <b className="t-ink">{done.email}</b>.
+            </p>
             <button onClick={onClose} className="btn mt-6">Close</button>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
-            <div className="grid flex-1 gap-4 overflow-y-auto px-6 py-6 sm:grid-cols-2">
-              <Field label="Full name" error={err.name}><input className="field" value={f.name} onChange={set("name")} placeholder="As on your certificate" autoFocus /></Field>
-              <Field label="Date of birth" error={err.dob}><input type="date" className="field" value={f.dob} onChange={set("dob")} /></Field>
-              <Field label="Gender" error={err.gender}>
-                <select className="field" value={f.gender} onChange={set("gender")}><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+            {/* Scrollable fields */}
+            <div className="grid flex-1 gap-3 overflow-y-auto px-5 py-4 sm:gap-4 sm:grid-cols-2 sm:px-6 sm:py-6">
+              <Field label="Full name" error={err.name}>
+                <input className="field" value={f.name} onChange={set("name")} placeholder="As on your certificate" autoFocus />
               </Field>
-              <Field label="Mobile number" error={err.phone}><input type="tel" inputMode="numeric" className="field" value={f.phone} onChange={set("phone")} placeholder="98765 43210" /></Field>
-              <Field label="Email" error={err.email}><input type="email" className="field" value={f.email} onChange={set("email")} placeholder="you@example.com" /></Field>
-              <Field label="City / District"><input className="field" value={f.city} onChange={set("city")} placeholder="e.g. Madurai" /></Field>
-              <Field label="College / University" error={err.college}><input className="field" value={f.college} onChange={set("college")} /></Field>
-              <Field label="Degree / Course" error={err.degree}><input className="field" value={f.degree} onChange={set("degree")} placeholder="e.g. B.Com, B.E. Mechanical" /></Field>
+              <Field label="Date of birth" error={err.dob}>
+                <input type="date" className="field" value={f.dob} onChange={set("dob")} />
+              </Field>
+              <Field label="Gender" error={err.gender}>
+                <select className="field" value={f.gender} onChange={set("gender")}>
+                  <option value="">Select</option><option>Female</option><option>Male</option><option>Other</option>
+                </select>
+              </Field>
+              <Field label="Mobile number" error={err.phone}>
+                <input type="tel" inputMode="numeric" className="field" value={f.phone} onChange={set("phone")} placeholder="98765 43210" />
+              </Field>
+              <Field label="Email" error={err.email}>
+                <input type="email" className="field" value={f.email} onChange={set("email")} placeholder="you@example.com" />
+              </Field>
+              <Field label="City / District">
+                <input className="field" value={f.city} onChange={set("city")} placeholder="e.g. Madurai" />
+              </Field>
+              <Field label="College / University" error={err.college}>
+                <input className="field" value={f.college} onChange={set("college")} />
+              </Field>
+              <Field label="Degree / Course" error={err.degree}>
+                <input className="field" value={f.degree} onChange={set("degree")} placeholder="e.g. B.Com, B.E. Mechanical" />
+              </Field>
               <Field label="Year of study" error={err.year}>
-                <select className="field" value={f.year} onChange={set("year")}><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Graduated</option></select>
+                <select className="field" value={f.year} onChange={set("year")}>
+                  <option value="">Select</option><option>1st year</option><option>2nd year</option>
+                  <option>3rd year</option><option>4th year</option><option>Graduated</option>
+                </select>
               </Field>
               <Field label="Programme" error={err.program}>
-                <select className="field" value={f.program} onChange={set("program")}><option value="">Select</option>{PROGRAM_OPTIONS.map((p) => <option key={p}>{p}</option>)}</select>
+                <select className="field" value={f.program} onChange={set("program")}>
+                  <option value="">Select</option>
+                  {PROGRAM_OPTIONS.map((p) => <option key={p}>{p}</option>)}
+                </select>
               </Field>
-              <div className="sm:col-span-2"><Field label="Anything we should know? (optional)"><textarea rows={3} className="field" value={f.message} onChange={set("message")} /></Field></div>
+              <div className="sm:col-span-2">
+                <Field label="Anything we should know? (optional)">
+                  <textarea rows={3} className="field" value={f.message} onChange={set("message")} />
+                </Field>
+              </div>
             </div>
-            <div className="bd-line bg-soft flex items-center justify-end gap-3 border-t px-6 py-4">
-              <button type="button" onClick={onClose} className="t-muted hover:t-ink rounded-xl px-4 py-2.5 text-sm font-medium">Cancel</button>
+
+            {/* Sticky footer with safe-area padding for iPhone home bar */}
+            <div
+              className="flex items-center justify-end gap-3 border-t border-transparent px-5 py-4 sm:px-6"
+              style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+            >
+              <button type="button" onClick={onClose} className="t-muted hover:t-ink rounded-xl px-4 py-2.5 text-sm font-medium">
+                Cancel
+              </button>
               <button type="submit" className="btn">Submit application</button>
             </div>
           </form>
@@ -445,9 +503,9 @@ export default function App() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed">
               We bring practical, industry-relevant training to universities, colleges and companies, so education and employment finally speak the same language.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => apply()} className="btn">Apply for a programme</button>
-              <a href="#programs" className="btn-ghost">Explore programmes</a>
+            <div className="mt-8 flex gap-3">
+              <button onClick={() => apply()} className="btn flex-1 justify-center">Apply for a programme</button>
+              <a href="#programs" className="btn-ghost flex-1 justify-center text-center">Explore programmes</a>
             </div>
             <p className="mt-8 text-sm">For youth, women and working professionals.</p>
           </div>
