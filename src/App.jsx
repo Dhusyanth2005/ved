@@ -320,7 +320,7 @@ function ApplyModal({ open, onClose, defaultProgram }) {
             {/* Scrollable fields */}
             <div className="grid flex-1 gap-3 overflow-y-auto px-5 py-4 sm:gap-4 sm:grid-cols-2 sm:px-6 sm:py-6">
               <Field label="Full name" error={err.name}>
-                <input className="field" value={f.name} onChange={set("name")} placeholder="As on your certificate" autoFocus />
+                <input className="field" value={f.name} onChange={set("name")} placeholder="As on your certificate" />
               </Field>
               <Field label="Date of birth" error={err.dob}>
                 <input type="date" className="field" value={f.dob} onChange={set("dob")} />
