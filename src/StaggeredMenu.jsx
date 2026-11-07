@@ -13,6 +13,7 @@ export const StaggeredMenu = ({
   className,
   logoUrl = '/src/assets/logos/reactbits-gh-white.svg',
   logoNode,
+  headerCenter,
   headerRight,
   menuButtonColor = 'currentColor',
   openMenuButtonColor = 'currentColor',
@@ -421,6 +422,12 @@ export const StaggeredMenu = ({
               />
             )}
           </div>
+
+          {headerCenter && (
+            <div className="sm-header-center">
+              {headerCenter}
+            </div>
+          )}
 
           <div className="sm-header-actions">
             {headerRight}

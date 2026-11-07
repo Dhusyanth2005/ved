@@ -56,6 +56,9 @@
   display: flex;
   align-items: center;
   user-select: none;
+  flex: 1 0 0;
+  min-width: 0;
+  justify-content: flex-start;
 }
 
 .sm-logo-img {
@@ -65,10 +68,25 @@
   object-fit: contain;
 }
 
+.sm-header-center {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 768px) {
+  .sm-header-center {
+    display: flex;
+  }
+}
+
 .sm-header-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.75rem;
+  flex: 1 0 0;
 }
 
 .sm-toggle {
