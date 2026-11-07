@@ -264,7 +264,7 @@
   color: var(--ink, #0f1b3d);
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(2.2rem, 5.5vw, 3.25rem);
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   cursor: pointer;
   line-height: 1;
   letter-spacing: -1.5px;
@@ -376,7 +376,7 @@
   }
 
   .sm-panel-item {
-    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
   }
 }
 

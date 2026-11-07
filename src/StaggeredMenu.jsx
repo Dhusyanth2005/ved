@@ -324,7 +324,15 @@ export const StaggeredMenu = ({
     textCycleAnimRef.current = gsap.to(inner, {
       yPercent: -finalShift,
       duration: 0.5 + lineCount * 0.07,
-      ease: 'power4.out'
+      ease: 'power4.out',
+      onComplete: () => {
+        // After closing, snap text back to clean ['Menu', 'Close'] state
+        // so a re-open always starts from 'Menu' with no stale yPercent
+        if (!opening) {
+          setTextLines(['Menu', 'Close']);
+          gsap.set(inner, { yPercent: 0 });
+        }
+      }
     });
   }, []);
 
@@ -352,9 +360,14 @@ export const StaggeredMenu = ({
       playClose();
       animateIcon(false);
       animateColor(false);
-      animateText(false);
+      // Skip the cycling text animation — snap directly back to 'Menu'
+      // The cycle only makes sense when the user taps the toggle button manually
+      textCycleAnimRef.current?.kill();
+      setTextLines(['Menu', 'Close']);
+      const inner = textInnerRef.current;
+      if (inner) gsap.set(inner, { yPercent: 0 });
     }
-  }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
+  }, [playClose, animateIcon, animateColor, onMenuClose]);
 
   useEffect(() => {
     if (!open) return;
