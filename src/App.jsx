@@ -694,7 +694,55 @@ export default function App() {
       <section id="services" className="bg-soft py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
         <div className="mx-auto max-w-6xl px-5">
           <Heading title="What we do" text="Five service lines, one aim: people who can do the work on day one." />
-          <div className="mt-10 grid auto-rows-[minmax(15rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          {/* Mobile View: All cards share the exact same structured card layout */}
+          <div className="mt-8 flex flex-col gap-4 sm:hidden">
+            {SERVICES.map((s, i) => (
+              <article key={s.t} className="card overflow-hidden rounded-3xl border bd-line flex flex-col shadow-sm">
+                <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                  <Img src={s.img} alt={s.t} className="h-full w-full object-cover" />
+                  <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-surface/90 shadow-md backdrop-blur t-brand border bd-line">
+                    <Icon i={i} />
+                  </span>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-display t-ink text-xl font-bold leading-snug">{s.t}</h3>
+                  <p className="mt-2 text-sm text-muted leading-relaxed">{s.d}</p>
+                  {s.pts && s.pts.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t bd-line">
+                      {s.pts.map((p) => (
+                        <li key={p} className="rounded-lg bg-soft px-2.5 py-1 text-[11px] font-medium t-ink">
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
+
+            {/* Mobile CTA tile */}
+            <article className="flex flex-col justify-between rounded-3xl p-6 shadow-md" style={{ background: "var(--brand)", color: "var(--brand-ink)" }}>
+              <div>
+                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur">
+                  <Icon i={1} />
+                </span>
+                <h3 className="font-display text-xl font-bold leading-tight">Not sure which service fits?</h3>
+                <p className="mt-2 text-sm opacity-90 leading-relaxed">
+                  Share a few details and our team will recommend the right programme for your students, staff or institution.
+                </p>
+              </div>
+              <button
+                onClick={() => apply()}
+                className="mt-5 w-full rounded-xl py-3 text-sm font-semibold bg-white text-slate-900 shadow-md hover:bg-slate-100 transition-colors"
+              >
+                Talk to us
+              </button>
+            </article>
+          </div>
+
+          {/* Desktop/Tablet View: Bento Grid */}
+          <div className="mt-10 hidden sm:grid auto-rows-[minmax(15rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
             {/* 1: large image tile */}
             <article className="relative flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-[2rem] sm:col-span-2 lg:row-span-2">
