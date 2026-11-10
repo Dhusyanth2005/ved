@@ -13,6 +13,8 @@ import { MapPin, Phone, Mail, ArrowUp, ArrowRight } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
 import { PROGRAMS, ProgramCard, ProgrammeDetailPage } from "./Programmes";
+import { submitApplication } from "./api";
+export { submitApplication } from "./api";
 
 /* ---------- Images (Unsplash placeholders: replace the URLs later) ---------- */
 const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -236,6 +238,8 @@ function ApplyModal({ open, onClose, defaultProgram }) {
   const [f, setF] = useState(() => ({ ...EMPTY, program: defaultProgram || "" }));
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [prevOpen, setPrevOpen] = useState(open);
 
   if (open !== prevOpen) {
@@ -244,21 +248,23 @@ function ApplyModal({ open, onClose, defaultProgram }) {
       setF({ ...EMPTY, program: defaultProgram || "" });
       setErr({});
       setDone(null);
+      setSubmitting(false);
+      setSubmitError("");
     }
   }
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => e.key === "Escape" && !submitting && onClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [open, onClose]);
+  }, [open, onClose, submitting]);
 
   if (!open) return null;
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
 
-  const submit = (ev) => {
+  const submit = async (ev) => {
     ev.preventDefault();
     const e = {};
     if (f.name.trim().length < 2) e.name = "Enter your full name.";
@@ -272,9 +278,21 @@ function ApplyModal({ open, onClose, defaultProgram }) {
     if (!f.program) e.program = "Choose a programme.";
     setErr(e);
     if (Object.keys(e).length) return;
-    // TODO: send `f` to your backend / Google Sheet / email service here.
-    console.log("Application:", f);
-    setDone(f);
+
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitApplication({
+        ...f,
+        submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      });
+      setDone(f);
+    } catch (error) {
+      console.error("Submission failed:", error);
+      setSubmitError("Failed to submit application. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -374,13 +392,41 @@ function ApplyModal({ open, onClose, defaultProgram }) {
 
             {/* Sticky footer with safe-area padding for iPhone home bar */}
             <div
-              className="flex items-center justify-end gap-3 border-t border-transparent px-5 py-4 sm:px-6"
+              className="flex items-center justify-between gap-3 border-t bd-line px-5 py-4 sm:px-6"
               style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
             >
-              <button type="button" onClick={onClose} className="t-muted hover:t-ink rounded-xl px-4 py-2.5 text-sm font-medium">
-                Cancel
-              </button>
-              <button type="submit" className="btn">Submit application</button>
+              <div>
+                {submitError && (
+                  <p className="text-xs text-rose-500 font-medium">{submitError}</p>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  disabled={submitting}
+                  className="t-muted hover:t-ink rounded-xl px-4 py-2.5 text-sm font-medium transition-opacity disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn min-w-[155px] justify-center transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {submitting ? (
+                    <span className="flex items-center gap-2">
+                      <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                      </svg>
+                      Sending...
+                    </span>
+                  ) : (
+                    "Submit application"
+                  )}
+                </button>
+              </div>
             </div>
           </form>
         )}
