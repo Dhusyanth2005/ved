@@ -1,8 +1,18 @@
 import { useState, useEffect } from "react";
 import logoLight from "./assets/logo.png";
 import logoDark from "./assets/logo-dark.png";
+import logoAncit from "./assets/ancit.png";
+import logoHcl from "./assets/hcl.png";
+import logoHclGuvi from "./assets/hclguvi.webp";
+import logoImarticus from "./assets/Imarticus.webp";
+import logoScopik from "./assets/scopik.png";
+import logoTcil from "./assets/tcil.png";
+import logoTnskill from "./assets/tnskill.png";
+import footerBg from "./assets/footerbg.png";
+import { MapPin, Phone, Mail, ArrowUp, ArrowRight } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
+import { PROGRAMS, ProgramCard, ProgrammeDetailPage } from "./Programmes";
 
 /* ---------- Images (Unsplash placeholders: replace the URLs later) ---------- */
 const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -36,12 +46,6 @@ const SERVICES = [
   { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: IMG.career },
 ];
 
-const PROGRAMS = [
-  { t: "Logistics & supply chain", d: "How goods move from factory to customer: warehousing, transport and documentation.", img: IMG.warehouse },
-  { t: "Freight forwarding & EXIM documentation", d: "Export-import procedures, shipping paperwork and cargo handling.", img: IMG.logistics },
-  { t: "Tourist & travel guide", d: "Itinerary planning, guest handling and destination storytelling.", img: IMG.travel },
-  { t: "Digital & technical skills", d: "Industry-aligned technical courses delivered with corporate partners.", img: IMG.digital },
-];
 
 const STEPS = [
   ["Enrol", "Share your details and pick a programme that fits your degree and goals."],
@@ -64,15 +68,15 @@ const MILESTONES = [
   { y: "2025", p: ["Arts: HCL-GUVI, HCL, SCOPIK", "Engineering: HCL-GUVI, TCIL and more"] },
 ];
 
-const PARTNERS = [
-  { n: "Naan Mudhalvan", tag: "Government of Tamil Nadu" },
-  { n: "HCL", tag: "Industry partner" },
-  { n: "GUVI", tag: "Learning partner" },
-  { n: "SCOPIK", tag: "Industry partner" },
-  { n: "TCIL", tag: "Industry partner" },
-  { n: "TN Skill", tag: "Skilling initiative" },
+const PARTNER_LOGOS = [
+  { name: "TN Skill", logo: logoTnskill, label: "Tamil Nadu Skill Development Corporation" },
+  { name: "HCL", logo: logoHcl, label: "HCL Technologies" },
+  { name: "HCL GUVI", logo: logoHclGuvi, label: "HCL GUVI" },
+  { name: "Imarticus Learning", logo: logoImarticus, label: "Imarticus Learning" },
+  { name: "ANCIT", logo: logoAncit, label: "ANCIT Consulting" },
+  { name: "TCIL", logo: logoTcil, label: "TCIL (Telecommunications Consultants India Limited)" },
+  { name: "SCOPIK", logo: logoScopik, label: "SCOPIK Edutech" },
 ];
-const UNIS = ["MSU", "MKU", "MTU", "BRU", "TVU"];
 
 const ICONS = [
   "M3 7h18v12H3zM9 7V5h6v2M3 12h18",
@@ -85,32 +89,36 @@ const Icon = ({ i, className = "" }) => (
   <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[i]} /></svg>
 );
 
-function Mark({ name, tag }) {
-  return (
-    <div className="card flex items-center gap-4 rounded-2xl py-3 pl-4 pr-8 shadow-sm">
-      <span className="bg-soft bd-line flex h-11 w-11 shrink-0 rotate-45 items-center justify-center rounded-xl border">
-        <span className="font-display t-brand -rotate-45 text-sm font-extrabold">{name.slice(0, name.length > 4 ? 2 : 1)}</span>
-      </span>
-      <span className="whitespace-nowrap leading-tight">
-        <span className="font-display t-ink block text-lg font-bold">{name}</span>
-        <span className="t-muted block text-xs">{tag}</span>
-      </span>
-    </div>
-  );
-}
-
-function Marquee({ items, reverse, speed = 40 }) {
+function Marquee({ items, speed = 32 }) {
+  // Repeat items 4 times so marquee animation over -50% is mathematically seamless
   const row = [...items, ...items, ...items, ...items];
   return (
-    <div className="marquee-mask overflow-hidden">
-      <div className={`marquee flex w-max gap-5 pr-5 ${reverse ? "marquee-rev" : ""}`} style={{ animationDuration: `${speed}s` }}>
-        {row.map((m, i) => <Mark key={i} name={m.name || m.n} tag={m.tag} />)}
+    <div className="marquee-mask overflow-hidden py-2">
+      <div
+        className="marquee flex w-max items-center gap-5 sm:gap-7 pr-5 sm:pr-7"
+        style={{ animationDuration: `${speed}s` }}
+      >
+        {row.map((item, i) => (
+          <div
+            key={`${item.name}-${i}`}
+            className="group relative flex h-20 w-44 sm:h-24 sm:w-56 shrink-0 items-center justify-center rounded-2xl bg-white px-6 py-3.5 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-brand/40 dark:bg-white dark:border-white/10"
+            title={item.label || item.name}
+          >
+            <img
+              src={item.logo}
+              alt={item.name}
+              className="max-h-12 max-w-[130px] sm:max-h-14 sm:max-w-[160px] object-contain transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+              draggable={false}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-const PROGRAM_OPTIONS = [...PROGRAMS.map((p) => p.t), "Soft skills & personality development", "Entrepreneurship development", "Career counselling & placement", "Other"];
+const PROGRAM_OPTIONS = [...PROGRAMS.map((p) => p.t), "Corporate training & upskilling", "Entrepreneurship development", "Other"];
 
 const MENU_ITEMS = [
   { label: "About", ariaLabel: "About VED Agency", link: "#about" },
@@ -130,7 +138,7 @@ const SOCIAL_ITEMS = [
 const EMPTY = { name: "", dob: "", gender: "", phone: "", email: "", college: "", degree: "", year: "", city: "", program: "", message: "" };
 
 /* ---------- Small pieces ---------- */
-const Logo = ({ dark = false, className = "h-9 w-auto object-contain sm:h-10" }) => (
+const Logo = ({ dark = false, className = "h-14 w-auto object-contain sm:h-16 md:h-[4.5rem]" }) => (
   <img
     src={dark ? logoDark : logoLight}
     alt="VED Agency - Skill Development"
@@ -395,6 +403,59 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const [program, setProgram] = useState("");
   const apply = (p = "") => { setProgram(p); setOpen(true); };
+
+  const [activeProgramId, setActiveProgramId] = useState(() => {
+    if (typeof window !== "undefined" && window.location.hash.startsWith("#programme-")) {
+      return window.location.hash.replace("#programme-", "");
+    }
+    return null;
+  });
+
+  const scrollToSection = (id = "programs") => {
+    let attempts = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else if (attempts < 5) {
+        attempts++;
+        setTimeout(tryScroll, 40);
+      }
+    };
+    setTimeout(tryScroll, 50);
+  };
+
+  useEffect(() => {
+    const handleHash = () => {
+      const h = window.location.hash;
+      if (h.startsWith("#programme-")) {
+        setActiveProgramId(h.replace("#programme-", ""));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        setActiveProgramId(null);
+        if (h && h.length > 1) {
+          const target = h.replace("#", "");
+          scrollToSection(target);
+        }
+      }
+    };
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  const openProgramDetail = (id) => {
+    setActiveProgramId(id);
+    window.location.hash = `#programme-${id}`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeProgramDetail = () => {
+    setActiveProgramId(null);
+    window.location.hash = "#programs";
+    scrollToSection("programs");
+  };
+
+  const activeProgram = PROGRAMS.find((p) => p.id === activeProgramId);
   const toggle = () => setTheme((t) => {
     const n = t === "dark" ? "light" : "dark";
     try {
@@ -441,6 +502,8 @@ export default function App() {
         @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
         .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both} .rise2{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
         @media (prefers-reduced-motion:reduce){.rise,.rise2{animation:none}}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        .animate-fadeIn{animation:fadeIn .35s cubic-bezier(.2,.7,.2,1) both}
       `}</style>
 
       {/* Nav with Staggered Menu */}
@@ -460,6 +523,9 @@ export default function App() {
         logoNode={
           <a
             href="#top"
+            onClick={() => {
+              if (activeProgramId) setActiveProgramId(null);
+            }}
             className="flex items-center py-1 transition-opacity hover:opacity-90"
             aria-label="VED Agency - Skill Development"
           >
@@ -467,9 +533,20 @@ export default function App() {
           </a>
         }
         headerCenter={
-          <nav className="flex items-center gap-7 text-sm font-medium">
+          <nav className="flex items-center gap-7 text-[13px] sm:text-[13.5px] font-medium pt-1.5">
             {MENU_ITEMS.map((it) => (
-              <a key={it.link} href={it.link} className="t-muted hover:t-brand font-medium transition-colors">
+              <a
+                key={it.link}
+                href={it.link}
+                onClick={() => {
+                  if (activeProgramId) {
+                    setActiveProgramId(null);
+                    const target = it.link.replace("#", "");
+                    scrollToSection(target);
+                  }
+                }}
+                className="t-muted hover:t-brand font-medium transition-colors py-1"
+              >
                 {it.label}
               </a>
             ))}
@@ -491,8 +568,20 @@ export default function App() {
         }
       />
 
-      {/* Hero */}
-      <section id="top" className="relative overflow-hidden pt-16 sm:pt-20">
+      {activeProgram ? (
+        <main className="pt-24 sm:pt-28 md:pt-32 pb-16">
+          <ProgrammeDetailPage
+            program={activeProgram}
+            onBack={closeProgramDetail}
+            onApply={apply}
+            allPrograms={PROGRAMS}
+            onSelectProgram={openProgramDetail}
+          />
+        </main>
+      ) : (
+        <>
+          {/* Hero */}
+      <section id="top" className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 scroll-mt-0">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-60 blur-3xl" style={{ background: "var(--soft)" }} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 md:grid-cols-12 md:py-24">
           <div className="rise md:col-span-6">
@@ -518,19 +607,21 @@ export default function App() {
       </section>
 
       {/* Partners marquee */}
-      <section aria-label="Partners" className="bd-line bg-surface relative overflow-hidden border-y py-14">
-        <div className="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5">
-          <Heading title="Trusted by institutions and industry" />
-          <p className="t-muted max-w-sm text-sm">Government programmes, leading companies and state universities we have delivered with.</p>
+      <section aria-label="Partners" className="bd-line bg-surface relative overflow-hidden border-y py-12 sm:py-14">
+        <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5">
+          <div>
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">Our Collaborations</p>
+            <h2 className="font-display t-ink mt-2 text-2xl font-bold sm:text-3xl">Trusted by industry & government partners</h2>
+          </div>
+          <p className="t-muted max-w-md text-sm">
+            Delivering high-impact skill training programmes across Tamil Nadu with government initiatives and leading industry corporations.
+          </p>
         </div>
-        <div className="space-y-5">
-          <Marquee items={PARTNERS} speed={38} />
-          <Marquee items={UNIS.map((n) => ({ n, tag: "University partner" })).map(({ n, tag }) => ({ name: n, tag }))} reverse speed={34} />
-        </div>
+        <Marquee items={PARTNER_LOGOS} speed={32} />
       </section>
 
       {/* About */}
-      <section id="about" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="about" className="mx-auto max-w-6xl px-5 py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <Img src={IMG.about} alt="Lecture hall" className="aspect-[4/3] w-full rounded-[2.5rem] rounded-tl-[6rem] shadow-xl" />
           <div>
@@ -554,7 +645,7 @@ export default function App() {
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-soft py-20">
+      <section id="services" className="bg-soft py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
         <div className="mx-auto max-w-6xl px-5">
           <Heading title="What we do" text="Five service lines, one aim: people who can do the work on day one." />
           <div className="mt-10 grid auto-rows-[minmax(15rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -617,18 +708,25 @@ export default function App() {
       </section>
 
       {/* Programmes */}
-      <section id="programs" className="mx-auto max-w-6xl px-5 py-20">
-        <Heading title="Programmes students can join" text="Choose a track, apply in two minutes, and we will confirm your batch." />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <section id="programs" className="mx-auto max-w-6xl px-5 py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">Career Training Tracks</p>
+            <h2 className="font-display t-ink mt-2 text-3xl font-extrabold sm:text-4xl">Programmes students can join</h2>
+          </div>
+          <p className="t-muted max-w-md text-sm">
+            Six specialized training streams designed for university, college and vocational students to build immediate day-one job readiness.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((p) => (
-            <article key={p.t} className="card flex overflow-hidden rounded-3xl">
-              <Img src={p.img} alt={p.t} className="hidden w-40 shrink-0 sm:block" />
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display t-ink text-lg font-bold">{p.t}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed">{p.d}</p>
-                <button onClick={() => apply(p.t)} className="btn mt-4 self-start">Apply</button>
-              </div>
-            </article>
+            <ProgramCard
+              key={p.id}
+              program={p}
+              onViewDetail={openProgramDetail}
+              onApply={apply}
+            />
           ))}
         </div>
       </section>
@@ -650,7 +748,7 @@ export default function App() {
       </section>
 
       {/* Journey */}
-      <section id="journey" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="journey" className="mx-auto max-w-6xl px-5 py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
         <Heading title="Our journey" text="Four years of delivering Naan Mudhalvan projects, from university logistics courses to arts and engineering programmes with industry partners." />
         <ol className="relative mt-12 grid gap-6 md:grid-cols-4">
           <div className="bd-line absolute left-0 right-0 top-6 hidden border-t md:block" />
@@ -681,41 +779,240 @@ export default function App() {
         </div>
       </section>
 
-      {/* CTA + Contact */}
-      <section id="contact" className="mx-auto max-w-6xl px-5 py-20">
-        <div className="relative overflow-hidden rounded-[2.5rem]">
-          <Img src={IMG.cta} alt="" className="absolute inset-0 h-full w-full" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(10,16,32,.92) 35%, rgba(10,16,32,.55))" }} />
-          <div className="relative grid gap-10 p-8 text-white md:grid-cols-2 md:p-14">
-            <div>
-              <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Ready to build skills that employers look for?</h2>
-              <p className="mt-4 text-slate-200">Tell us about yourself or your institution and we will plan the right programme.</p>
-              <button onClick={() => apply()} className="mt-7 inline-flex rounded-2xl bg-white px-7 py-3 font-semibold text-slate-900 hover:bg-slate-100">Apply now</button>
+      {/* CTA Section */}
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl">
+          <Img src={IMG.cta} alt="Students learning" className="absolute inset-0 h-full w-full object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10,16,32,0.95) 0%, rgba(10,16,32,0.85) 50%, rgba(20,30,60,0.78) 100%)",
+            }}
+          />
+
+          {/* Ambient glow effects */}
+          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-80 w-80 rounded-full bg-amber-500/15 blur-3xl" />
+
+          <div className="relative z-10 p-8 sm:p-12 md:p-16 text-white text-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold backdrop-blur text-amber-300 border border-white/20">
+              <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+              Tamil Nadu State Skilling Initiative
+            </span>
+
+            <h2 className="font-display mt-5 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl tracking-tight text-white">
+              Ready to build skills that top employers look for?
+            </h2>
+
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-200">
+              Whether you are a student preparing for upcoming campus placement drives or an educational institution planning semester-wide skill batches, VED Agency delivers certified, practical training that delivers real employment outcomes.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <button
+                onClick={() => apply()}
+                className="inline-flex items-center gap-2.5 rounded-2xl bg-white px-8 py-3.5 font-bold text-slate-900 shadow-xl hover:bg-slate-100 hover:scale-105 transition-all duration-200"
+              >
+                Apply for a programme
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-7 py-3.5 font-semibold text-white backdrop-blur hover:bg-white/20 transition-all"
+              >
+                Connect with our Founder
+              </a>
             </div>
-            <dl className="space-y-4 rounded-3xl border border-white/20 bg-white/10 p-6 text-sm backdrop-blur">
-              <div>
-                <dt className="font-semibold">Email</dt>
-                <dd><a className="underline-offset-2 hover:underline" href="mailto:veera.ved444@gmail.com">veera.ved444@gmail.com</a></dd>
-                <dd><a className="underline-offset-2 hover:underline" href="mailto:veera.balumvb@gmail.com">veera.balumvb@gmail.com</a></dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Call us</dt>
-                <dd><a className="hover:underline" href="tel:+917010764587">+91 70107 64587</a></dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Registration</dt>
-                <dd>GST: 33ATZPV3984E1ZU</dd>
-                <dd>Udyam: UDYAM-TN-32-0076774</dd>
-              </div>
-            </dl>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-6 pt-8 border-t border-white/15 text-xs text-slate-300">
+              <span className="flex items-center gap-2">
+                <span className="text-emerald-400 font-bold">✓</span> Government Scheme Delivery
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="text-emerald-400 font-bold">✓</span> Industry Certified Trainers
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="text-emerald-400 font-bold">✓</span> 100% Practical Labs & Projects
+              </span>
+            </div>
           </div>
         </div>
       </section>
+        </>
+      )}
 
-      <footer className="bd-line border-t py-8 text-center text-sm">
-        <div className="mx-auto flex flex-col items-center gap-3">
-          <Logo dark={dark} className="h-8 w-auto object-contain opacity-90 transition-opacity hover:opacity-100" />
-          <p>© {new Date().getFullYear()} VED Agency, Skill Development. All rights reserved.</p>
+      {/* Footer */}
+      <footer id="contact" className="bd-line border-t relative overflow-hidden pt-16 pb-10 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14 transition-colors duration-300">
+        {/* Background Image for Overall Footer */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${footerBg})` }}
+        />
+        {dark && (
+          <div className="pointer-events-none absolute inset-0 bg-[#0a1020]/85 transition-colors duration-300" />
+        )}
+
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 pt-2">
+            
+            {/* Col 1: VED Agency Brand Info */}
+            <div className="space-y-4">
+              <Logo dark={dark} className="h-20 sm:h-24 md:h-28 w-auto object-contain" />
+              <p className="t-muted text-xs leading-relaxed">
+                Empowering students, colleges, and university partners across Tamil Nadu with market-driven technical, industrial, and soft-skills training.
+              </p>
+            </div>
+
+            {/* Col 2: Navigation Links */}
+            <div>
+              <p className="font-display t-ink text-sm font-bold uppercase tracking-wider mb-4 border-b bd-line pb-2 flex items-center justify-between">
+                <span>Quick Navigation</span>
+                <span className="text-[10px] t-gold font-mono">01</span>
+              </p>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <a
+                    href="#top"
+                    onClick={() => {
+                      if (activeProgramId) setActiveProgramId(null);
+                      scrollToSection("top");
+                    }}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> Home
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#about"
+                    onClick={() => {
+                      if (activeProgramId) setActiveProgramId(null);
+                      scrollToSection("about");
+                    }}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> About VED Agency
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#services"
+                    onClick={() => {
+                      if (activeProgramId) setActiveProgramId(null);
+                      scrollToSection("services");
+                    }}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> Our Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#programs"
+                    onClick={() => {
+                      if (activeProgramId) setActiveProgramId(null);
+                      scrollToSection("programs");
+                    }}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> Training Programmes
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#journey"
+                    onClick={() => {
+                      if (activeProgramId) setActiveProgramId(null);
+                      scrollToSection("journey");
+                    }}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> Four-Year Journey
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    onClick={() => scrollToSection("contact")}
+                    className="t-muted hover:t-brand transition-colors flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-500/70 shrink-0" /> Contact & Leadership
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 3: All 6 Specialized Programmes */}
+            <div>
+              <p className="font-display t-ink text-sm font-bold uppercase tracking-wider mb-4 border-b bd-line pb-2 flex items-center justify-between">
+                <span>Programmes (6 Tracks)</span>
+                <span className="text-[10px] t-gold font-mono">02</span>
+              </p>
+              <ul className="space-y-2 text-sm">
+                {PROGRAMS.map((p) => (
+                  <li key={p.id}>
+                    <button
+                      onClick={() => openProgramDetail(p.id)}
+                      className="t-muted hover:t-brand text-left transition-colors flex items-center gap-2 group w-full"
+                    >
+                      <span className="font-display text-[10px] font-bold t-brand bg-soft px-1.5 py-0.5 rounded border bd-line group-hover:border-brand/40 group-hover:bg-brand group-hover:text-white transition-all">
+                        {p.num}
+                      </span>
+                      <span className="group-hover:translate-x-1 transition-transform font-medium">
+                        {p.t}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Col 4: Contact */}
+            <div>
+              <p className="font-display t-ink text-sm font-bold uppercase tracking-wider mb-4 border-b bd-line pb-2 flex items-center justify-between">
+                <span>Contact</span>
+                <span className="text-[10px] t-gold font-mono">03</span>
+              </p>
+              <div className="text-xs t-muted space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-brand shrink-0 mt-0.5" />
+                  <span className="leading-snug">Virudhunagar, Tamil Nadu</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-brand shrink-0" />
+                  <a href="tel:+917010764587" className="hover:t-brand transition-colors">+91 70107 64587</a>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-brand shrink-0" />
+                  <a href="mailto:veera.ved444@gmail.com" className="hover:t-brand transition-colors break-all">veera.ved444@gmail.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar: Copyright, Location Seal & Back to Top */}
+          <div className="mt-12 pt-6 border-t bd-line flex flex-wrap items-center justify-between gap-4 text-xs t-muted">
+            <div className="space-y-3">
+              <p>
+                © {new Date().getFullYear()} <b className="t-ink">VED Agency – Skill Development</b>. Founder: <b className="t-ink">Mr. M. Veera Balu, B.Tech.</b> All rights reserved.
+              </p>
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="inline-flex items-center gap-1.5 hover:t-brand transition-colors font-semibold py-1 px-2.5 rounded-lg bg-soft border bd-line"
+              >
+                <span>Back to top</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <p className="text-center sm:text-right flex items-center gap-1.5">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span>Headquartered in Virudhunagar, Tamil Nadu • Serving institutions across South India.</span>
+            </p>
+          </div>
+
         </div>
       </footer>
 
