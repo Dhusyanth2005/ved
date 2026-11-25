@@ -653,17 +653,26 @@ export default function App() {
       </section>
 
       {/* Partners marquee */}
-      <section aria-label="Partners" className="bd-line bg-surface relative overflow-hidden border-y py-12 sm:py-14">
+      <section aria-label="Past Collaborations" className="bd-line bg-surface relative overflow-hidden border-y py-12 sm:py-14">
         <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5">
           <div>
-            <p className="bg-goldsoft t-gold inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">Our Collaborations</p>
-            <h2 className="font-display t-ink mt-2 text-2xl font-bold sm:text-3xl">Trusted by industry & government partners</h2>
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              Past Project Experience
+            </p>
+            <h2 className="font-display t-ink mt-2 text-2xl font-bold sm:text-3xl">
+              Past Project Collaborations & Deliveries
+            </h2>
           </div>
           <p className="t-muted max-w-md text-sm">
-            Delivering high-impact skill training programmes across Tamil Nadu with government initiatives and leading industry corporations.
+            Reflecting state initiatives and industry organizations where we have successfully delivered training batches, workshops, and student enablement projects in past academic years.
           </p>
         </div>
         <Marquee items={PARTNER_LOGOS} speed={32} />
+        <div className="mx-auto max-w-6xl px-5 mt-4">
+          <p className="text-[11px] t-muted text-center sm:text-left opacity-75">
+            * All logos and trademarks belong to their respective owners and represent past completed project deliveries.
+          </p>
+        </div>
       </section>
 
       {/* About */}
