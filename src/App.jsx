@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import logoLight from "./assets/logo.png";
-import logoDark from "./assets/logo-dark.png";
+import logoLight from "./assets/logo.webp";
+import logoDark from "./assets/logo-dark.webp";
 import logoAncit from "./assets/ancit.png";
 import logoHcl from "./assets/hcl.png";
 import logoHclGuvi from "./assets/hclguvi.webp";
@@ -8,7 +8,8 @@ import logoImarticus from "./assets/Imarticus.webp";
 import logoScopik from "./assets/scopik.png";
 import logoTcil from "./assets/tcil.png";
 import logoTnskill from "./assets/tnskill.png";
-import footerBg from "./assets/footerbg.png";
+import footerBg from "./assets/footerbg.webp";
+import footerBgDark from "./assets/footerbgdark.webp";
 import { MapPin, Phone, Mail, ArrowUp, ArrowRight } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
@@ -949,14 +950,16 @@ export default function App() {
 
       {/* Footer */}
       <footer id="contact" className="bd-line border-t relative overflow-hidden pt-16 pb-10 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14 transition-colors duration-300">
-        {/* Background Image for Overall Footer */}
+        {/* Background Image for Overall Footer (Light Mode) */}
         <div
-          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className={`pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-300 ${dark ? "opacity-0" : "opacity-100"}`}
           style={{ backgroundImage: `url(${footerBg})` }}
         />
-        {dark && (
-          <div className="pointer-events-none absolute inset-0 bg-[#0a1020]/85 transition-colors duration-300" />
-        )}
+        {/* Background Image for Overall Footer (Dark Mode) */}
+        <div
+          className={`pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-300 ${dark ? "opacity-100" : "opacity-0"}`}
+          style={{ backgroundImage: `url(${footerBgDark})` }}
+        />
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 pt-2">
