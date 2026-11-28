@@ -10,7 +10,8 @@ import logoTcil from "./assets/tcil.png";
 import logoTnskill from "./assets/tnskill.png";
 import footerBg from "./assets/footerbg.webp";
 import footerBgDark from "./assets/footerbgdark.webp";
-import { MapPin, Phone, Mail, ArrowUp, ArrowRight } from "lucide-react";
+import founderImg from "./assets/founder.png";
+import { MapPin, Phone, Mail, ArrowUp, ArrowRight, Building2, Users, Award, GraduationCap } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
 import { PROGRAMS, ProgramCard, ProgrammeDetailPage } from "./Programmes";
@@ -43,7 +44,7 @@ const IMG = {
 /* ---------- Content ---------- */
 const SERVICES = [
   { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: IMG.corporate },
-  { t: "Government scheme implementation", d: "End-to-end delivery of state and national skilling programmes, from enrolment to final reporting.", pts: ["Student mobilisation and batch planning", "Trainer deployment and attendance tracking", "Assessment, documentation and reports"], img: IMG.scheme },
+  { t: "Government scheme implementation", d: "Worked in Naan Mudhalvan and government exam training for Banking, SSC, TNPSC, UPSC Foundation, and other competitive exams.", pts: ["Naan Mudhalvan projects", "Banking, SSC & TNPSC prep", "UPSC Foundation & competitive exams"], img: IMG.scheme },
   { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: IMG.soft },
   { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: IMG.entre },
   { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: IMG.career },
@@ -517,11 +518,11 @@ export default function App() {
   return (
     <div data-theme={theme} className="bg-app t-muted font-body min-h-screen antialiased transition-colors duration-300">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         [data-theme=light]{--bg:#f6f8fc;--surface:#ffffff;--soft:#eaf0fb;--ink:#0f1b3d;--muted:#506080;--line:#dfe6f2;--brand:#2a3fd1;--brand-ink:#ffffff;--gold:#a8680f;--goldsoft:#fbf0dc}
         [data-theme=dark]{--bg:#0a1020;--surface:#111a30;--soft:#16223f;--ink:#eaf0ff;--muted:#a1afcd;--line:#223256;--brand:#7a8fff;--brand-ink:#0a1020;--gold:#e8b765;--goldsoft:#2b2315}
-        .font-display{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-        .font-body{font-family:'Figtree',system-ui,sans-serif}
+        .font-display{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-0.025em}
+        .font-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,sans-serif}
         .bg-app{background:var(--bg)} .bg-surface{background:var(--surface)} .bg-soft{background:var(--soft)} .bg-goldsoft{background:var(--goldsoft)}
         .t-ink{color:var(--ink)} .t-muted{color:var(--muted)} .t-brand{color:var(--brand)} .t-gold{color:var(--gold)}
         .bd-line{border-color:var(--line)} .ring-brand:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 30%,transparent)}
@@ -676,25 +677,124 @@ export default function App() {
         </div>
       </section>
 
-      {/* About */}
+      {/* About & Founder Profile */}
       <section id="about" className="mx-auto max-w-6xl px-5 py-20 scroll-mt-10 sm:scroll-mt-12 md:scroll-mt-14">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <Img src={IMG.about} alt="Lecture hall" className="aspect-[4/3] w-full rounded-[2.5rem] rounded-tl-[6rem] shadow-xl" />
-          <div>
-            <Heading title="We close the gap between the classroom and the workplace" text="Many graduates finish a degree without ever touching the tools, documents or conversations their first job demands. VED Agency builds that missing layer: short, practical training aligned with national and global labour market demand." />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="card rounded-2xl p-5">
-                <h3 className="font-display t-brand text-lg font-bold">Vision</h3>
-                <p className="mt-2 text-sm leading-relaxed">A leading catalyst for sustainable skill development, enabling a skilled, confident and job-ready workforce.</p>
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Founder Profile Card (replaces current lecture hall image) */}
+          <div className="lg:col-span-5">
+            <div className="relative group overflow-hidden rounded-[2.5rem] rounded-tl-[6rem] shadow-2xl card border bd-line">
+              <div className="aspect-[4/5] w-full overflow-hidden relative">
+                <Img
+                  src={founderImg}
+                  alt="M. Veerabalu, B.Tech. IT - Founder of VED Agency"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+
+                {/* Floating Experience Badge */}
+                <div className="absolute top-4 right-4 bg-surface/90 backdrop-blur-md border bd-line rounded-2xl px-3.5 py-2 shadow-lg flex items-center gap-2">
+                  <Award className="w-4 h-4 t-gold shrink-0" />
+                  <div className="text-left">
+                    <span className="font-display t-ink text-xs font-bold block leading-none">14+ Years</span>
+                    <span className="text-[10px] t-muted block">Academic & Training</span>
+                  </div>
+                </div>
+
+                {/* Bottom Nameplate */}
+                <div className="absolute bottom-0 inset-x-0 p-6 text-white">
+                  <span className="bg-amber-400 text-slate-950 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-block mb-1.5">
+                    Founder & Director
+                  </span>
+                  <h3 className="font-display text-2xl font-bold leading-tight text-white">
+                    M. VEERABALU
+                  </h3>
+                  <p className="text-xs text-amber-200 font-medium">
+                    B.Tech. IT • 14+ Years (Academic & Training)
+                  </p>
+                  <p className="text-xs text-slate-300 flex items-center gap-1.5 mt-2">
+                    <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span>Virudhunagar, Tamil Nadu</span>
+                  </p>
+                </div>
               </div>
-              <div className="card rounded-2xl p-5">
-                <h3 className="font-display t-gold text-lg font-bold">Mission</h3>
-                <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed">
-                  <li>Market-driven training for youth, women and professionals.</li>
-                  <li>Partnerships with government and private sector.</li>
-                  <li>Entrepreneurship and self-reliance through education.</li>
+            </div>
+          </div>
+
+          {/* Right Column: Leadership Narrative, Vision & Mission */}
+          <div className="lg:col-span-7">
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider mb-3">
+              Leadership & Vision
+            </p>
+            <Heading
+              title="We close the gap between the classroom and the workplace"
+              text="Founded and led by Mr. M. Veera Balu, B.Tech. IT, VED Agency brings over 14+ years of dedicated academic mentorship and industrial training excellence to colleges and universities across South India."
+            />
+            <p className="t-muted text-sm leading-relaxed mt-4">
+              Headquartered in Virudhunagar, Tamil Nadu, we bridge the critical gap between college curriculums and corporate hiring standards through hands-on practical labs, state skilling initiatives, and career transformation workshops.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="card rounded-2xl p-5 border bd-line hover:border-brand/40 transition-colors">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="h-2 w-2 rounded-full bg-brand" />
+                  <h3 className="font-display t-brand text-lg font-bold">Vision</h3>
+                </div>
+                <p className="text-sm t-muted leading-relaxed">
+                  A leading catalyst for sustainable skill development, enabling a skilled, confident, and day-one job-ready workforce.
+                </p>
+              </div>
+              <div className="card rounded-2xl p-5 border bd-line hover:border-gold/40 transition-colors">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="h-2 w-2 rounded-full bg-amber-500" />
+                  <h3 className="font-display t-gold text-lg font-bold">Mission</h3>
+                </div>
+                <ul className="list-disc space-y-1.5 pl-4 text-sm t-muted leading-relaxed">
+                  <li>Market-driven technical training for youth and women.</li>
+                  <li>Direct partnerships with universities & government bodies.</li>
+                  <li>Entrepreneurship and career placement enablement.</li>
                 </ul>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Stats Strip: Trained 256+ Colleges and 1 Lakh+ Students */}
+        <div className="mt-14 pt-10 border-t bd-line">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-soft t-brand">
+                <Building2 className="w-6 h-6" />
+              </div>
+              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">256+</p>
+              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Colleges Trained</p>
+              <p className="t-muted text-xs mt-1">Institutions & Universities partnered across Tamil Nadu</p>
+            </div>
+
+            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-goldsoft t-gold">
+                <Users className="w-6 h-6" />
+              </div>
+              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">1 Lakh+</p>
+              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Students Trained</p>
+              <p className="t-muted text-xs mt-1">1,00,000+ candidates enabled for job-ready placement</p>
+            </div>
+
+            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-soft t-brand">
+                <Award className="w-6 h-6" />
+              </div>
+              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">14+ Years</p>
+              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Academic & Training</p>
+              <p className="t-muted text-xs mt-1">Expert leadership under Mr. M. Veera Balu</p>
+            </div>
+
+            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-goldsoft t-gold">
+                <GraduationCap className="w-6 h-6" />
+              </div>
+              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">6 Tracks</p>
+              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Specialized Tracks</p>
+              <p className="t-muted text-xs mt-1">Logistics, EXIM, Tech, Travel & Soft Skills</p>
             </div>
           </div>
         </div>

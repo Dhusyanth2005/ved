@@ -100,7 +100,7 @@
   padding: 0.3rem 0.65rem;
   cursor: pointer;
   color: var(--ink, #0f1b3d);
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
   font-size: 0.775rem;
   font-weight: 700;
   line-height: 1;
@@ -262,7 +262,7 @@
 .sm-panel-item {
   position: relative;
   color: var(--ink, #0f1b3d);
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
   font-weight: 800;
   font-size: clamp(1.4rem, 3.6vw, 2.1rem);
   cursor: pointer;
