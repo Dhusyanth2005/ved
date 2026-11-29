@@ -11,6 +11,11 @@ import logoTnskill from "./assets/tnskill.png";
 import footerBg from "./assets/footerbg.webp";
 import footerBgDark from "./assets/footerbgdark.webp";
 import founderImg from "./assets/founder.png";
+import heroLabNagercoil from "./assets/hero-lab-nagercoil.webp";
+import heroPlacement from "./assets/hero-placement-interview.webp";
+import heroCert from "./assets/hero-certificate-ceremony.webp";
+import heroSeminar from "./assets/hero-seminar-speaker.webp";
+import heroLabMayil from "./assets/hero-lab-mayiladuthurai.webp";
 import { MapPin, Phone, Mail, ArrowUp, ArrowRight, Building2, Users, Award, GraduationCap } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
@@ -18,36 +23,31 @@ import { PROGRAMS, ProgramCard, ProgrammeDetailPage } from "./Programmes";
 import { submitApplication } from "./api";
 export { submitApplication } from "./api";
 
-/* ---------- Images (Unsplash placeholders: replace the URLs later) ---------- */
-const U = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+/* ---------- Images (Real campus training & placement photographs) ---------- */
 const HERO_SLIDES = [
-  { src: U("photo-1522202176988-66273c2fd55f", 900), label: "Practical classroom learning" },
-  { src: U("photo-1531482615713-2afd69097998", 900), label: "Soft skills & communication" },
-  { src: U("photo-1556761175-5973dc0f32e7", 900), label: "Corporate upskilling workshops" },
-  { src: U("photo-1509062522246-3755977927d7", 900), label: "Campus programmes with universities" },
+  { src: heroPlacement, label: "Campus placement drives & selection letters" },
+  { src: heroLabNagercoil, label: "Hands-on computer & digital labs" },
+  { src: heroCert, label: "Recognized skill completion certificates" },
+  { src: heroSeminar, label: "College seminars & career orientation" },
+  { src: heroLabMayil, label: "Practical classroom & workshop batches" },
 ];
 const IMG = {
-  hero: U("photo-1522202176988-66273c2fd55f"),
-  about: U("photo-1524178232363-1fb2b075b655"),
-  corporate: U("photo-1556761175-5973dc0f32e7", 800),
-  scheme: U("photo-1509062522246-3755977927d7", 800),
-  soft: U("photo-1531482615713-2afd69097998", 800),
-  entre: U("photo-1521737711867-e3b97375f902", 800),
-  career: U("photo-1573164713714-d95e436ab8d6", 800),
-  logistics: U("photo-1494412574643-ff11b0a5c1c3", 800),
-  warehouse: U("photo-1586528116311-ad8dd3c8310d", 800),
-  travel: U("photo-1488646953014-85cb44e25828", 800),
-  digital: U("photo-1498050108023-c5249f4df085", 800),
-  cta: U("photo-1523240795612-9a054b0db644", 1400),
+  hero: heroLabNagercoil,
+  corporate: heroLabNagercoil,
+  scheme: heroLabMayil,
+  soft: heroSeminar,
+  entre: heroCert,
+  career: heroPlacement,
+  cta: heroLabNagercoil,
 };
 
 /* ---------- Content ---------- */
 const SERVICES = [
-  { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: IMG.corporate },
-  { t: "Government scheme implementation", d: "Worked in Naan Mudhalvan and government exam training for Banking, SSC, TNPSC, UPSC Foundation, and other competitive exams.", pts: ["Naan Mudhalvan projects", "Banking, SSC & TNPSC prep", "UPSC Foundation & competitive exams"], img: IMG.scheme },
-  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: IMG.soft },
-  { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: IMG.entre },
-  { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: IMG.career },
+  { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: heroLabNagercoil },
+  { t: "Government scheme implementation", d: "Worked in Naan Mudhalvan and government exam training for Banking, SSC, TNPSC, UPSC Foundation, and other competitive exams.", pts: ["Naan Mudhalvan projects", "Banking, SSC & TNPSC prep", "UPSC Foundation & competitive exams"], img: heroLabMayil },
+  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: heroSeminar },
+  { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: heroCert },
+  { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: heroPlacement },
 ];
 
 
@@ -226,11 +226,6 @@ function HeroStack({ slides, interval = 4200 }) {
           </div>
         );
       })}
-
-      <div className="card absolute -left-3 bottom-24 z-20 hidden max-w-[12rem] rounded-2xl p-4 shadow-xl sm:block">
-        <p className="font-display t-ink text-sm font-bold">Training partner</p>
-        <p className="text-xs">Naan Mudhalvan, Government of Tamil Nadu</p>
-      </div>
     </div>
   );
 }
