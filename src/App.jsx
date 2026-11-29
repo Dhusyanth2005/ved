@@ -10,7 +10,7 @@ import logoTcil from "./assets/tcil.png";
 import logoTnskill from "./assets/tnskill.png";
 import footerBg from "./assets/footerbg.webp";
 import footerBgDark from "./assets/footerbgdark.webp";
-import founderImg from "./assets/founder.png";
+import founderImg from "./assets/founder.webp";
 import heroLabNagercoil from "./assets/hero-lab-nagercoil.webp";
 import heroPlacement from "./assets/hero-placement-interview.webp";
 import heroCert from "./assets/hero-certificate-ceremony.webp";
@@ -682,18 +682,9 @@ export default function App() {
                 <Img
                   src={founderImg}
                   alt="M. Veerabalu, B.Tech. IT - Founder of VED Agency"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-
-                {/* Floating Experience Badge */}
-                <div className="absolute top-4 right-4 bg-surface/90 backdrop-blur-md border bd-line rounded-2xl px-3.5 py-2 shadow-lg flex items-center gap-2">
-                  <Award className="w-4 h-4 t-gold shrink-0" />
-                  <div className="text-left">
-                    <span className="font-display t-ink text-xs font-bold block leading-none">14+ Years</span>
-                    <span className="text-[10px] t-muted block">Academic & Training</span>
-                  </div>
-                </div>
 
                 {/* Bottom Nameplate */}
                 <div className="absolute bottom-0 inset-x-0 p-6 text-white">
@@ -753,43 +744,43 @@ export default function App() {
           </div>
         </div>
 
-        {/* Stats Strip: Trained 256+ Colleges and 1 Lakh+ Students */}
-        <div className="mt-14 pt-10 border-t bd-line">
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-soft t-brand">
-                <Building2 className="w-6 h-6" />
+        {/* Stats Strip: Trained 256+ Colleges and 100K+ Students */}
+        <div className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t bd-line">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            <div className="card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-2 sm:mb-3 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-soft t-brand">
+                <Building2 className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">256+</p>
-              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Colleges Trained</p>
-              <p className="t-muted text-xs mt-1">Institutions & Universities partnered across Tamil Nadu</p>
+              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">256+</p>
+              <p className="font-display t-gold text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">Colleges Trained</p>
+              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">Partnered institutions across Tamil Nadu</p>
             </div>
 
-            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-goldsoft t-gold">
-                <Users className="w-6 h-6" />
+            <div className="card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-2 sm:mb-3 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-goldsoft t-gold">
+                <Users className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">1 Lakh+</p>
-              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Students Trained</p>
-              <p className="t-muted text-xs mt-1">1,00,000+ candidates enabled for job-ready placement</p>
+              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">100K+</p>
+              <p className="font-display t-gold text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">Students Trained</p>
+              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">1 Lakh+ candidates enabled for job-ready placement</p>
             </div>
 
-            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-soft t-brand">
-                <Award className="w-6 h-6" />
+            <div className="card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-2 sm:mb-3 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-soft t-brand">
+                <Award className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">14+ Years</p>
-              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Academic & Training</p>
-              <p className="t-muted text-xs mt-1">Expert leadership under Mr. M. Veera Balu</p>
+              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">14+ Years</p>
+              <p className="font-display t-gold text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">Academic & Training</p>
+              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">Leadership by Mr. M. Veera Balu</p>
             </div>
 
-            <div className="card rounded-3xl p-6 border bd-line text-center hover:shadow-lg transition-all">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-goldsoft t-gold">
-                <GraduationCap className="w-6 h-6" />
+            <div className="card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 border bd-line text-center hover:shadow-lg transition-all">
+              <div className="mx-auto mb-2 sm:mb-3 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-goldsoft t-gold">
+                <GraduationCap className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-display t-ink text-3xl sm:text-4xl font-extrabold tracking-tight">6 Tracks</p>
-              <p className="font-display t-gold text-xs font-bold uppercase tracking-wider mt-1">Specialized Tracks</p>
-              <p className="t-muted text-xs mt-1">Logistics, EXIM, Tech, Travel & Soft Skills</p>
+              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">6 Tracks</p>
+              <p className="font-display t-gold text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">Specialized Tracks</p>
+              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">Logistics, EXIM, Tech & Employability</p>
             </div>
           </div>
         </div>
