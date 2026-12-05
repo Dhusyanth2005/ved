@@ -16,6 +16,8 @@ import heroPlacement from "./assets/hero-placement-interview.webp";
 import heroCert from "./assets/hero-certificate-ceremony.webp";
 import heroSeminar from "./assets/hero-seminar-speaker.webp";
 import heroLabMayil from "./assets/hero-lab-mayiladuthurai.webp";
+import campusStageGroup from "./assets/campus-stage-group.webp";
+import campusClassroom from "./assets/campus-classroom-session.webp";
 import { MapPin, Phone, Mail, ArrowUp, ArrowRight, Building2, Users, Award, GraduationCap } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
@@ -27,15 +29,17 @@ export { submitApplication } from "./api";
 const HERO_SLIDES = [
   { src: heroPlacement, label: "Campus placement drives & selection letters" },
   { src: heroLabNagercoil, label: "Hands-on computer & digital labs" },
+  { src: campusStageGroup, label: "University & industry partner programmes" },
+  { src: campusClassroom, label: "Interactive classroom & domain sessions" },
   { src: heroCert, label: "Recognized skill completion certificates" },
   { src: heroSeminar, label: "College seminars & career orientation" },
   { src: heroLabMayil, label: "Practical classroom & workshop batches" },
 ];
 const IMG = {
   hero: heroLabNagercoil,
-  corporate: heroLabNagercoil,
+  corporate: campusStageGroup,
   scheme: heroLabMayil,
-  soft: heroSeminar,
+  soft: campusClassroom,
   entre: heroCert,
   career: heroPlacement,
   cta: heroLabNagercoil,
@@ -43,9 +47,9 @@ const IMG = {
 
 /* ---------- Content ---------- */
 const SERVICES = [
-  { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: heroLabNagercoil },
+  { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: campusStageGroup },
   { t: "Government scheme implementation", d: "Worked in Naan Mudhalvan and government exam training for Banking, SSC, TNPSC, UPSC Foundation, and other competitive exams.", pts: ["Naan Mudhalvan projects", "Banking, SSC & TNPSC prep", "UPSC Foundation & competitive exams"], img: heroLabMayil },
-  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: heroSeminar },
+  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: campusClassroom },
   { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: heroCert },
   { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: heroPlacement },
 ];
@@ -122,7 +126,13 @@ function Marquee({ items, speed = 32 }) {
   );
 }
 
-const PROGRAM_OPTIONS = [...PROGRAMS.map((p) => p.t), "Corporate training & upskilling", "Entrepreneurship development", "Other"];
+const PROGRAM_OPTIONS = [
+  ...PROGRAMS.map((p) => p.t),
+  "TNPSC",
+  "Corporate training & upskilling",
+  "Entrepreneurship development",
+  "Other",
+];
 
 const MENU_ITEMS = [
   { label: "About", ariaLabel: "About VED Agency", link: "#about" },
