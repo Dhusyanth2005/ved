@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import logoLight from "./assets/logo.webp";
 import logoDark from "./assets/logo-dark.webp";
-import logoAncit from "./assets/ancit.png";
-import logoHcl from "./assets/hcl.png";
-import logoHclGuvi from "./assets/hclguvi.webp";
-import logoImarticus from "./assets/Imarticus.webp";
-import logoScopik from "./assets/scopik.png";
-import logoTcil from "./assets/tcil.png";
-import logoTnskill from "./assets/tnskill.png";
+import logoAncit from "./assets/partners/ancit.png";
+import logoHcl from "./assets/partners/hcl.png";
+import logoHclGuvi from "./assets/partners/hclguvi.webp";
+import logoImarticus from "./assets/partners/Imarticus.webp";
+import logoScopik from "./assets/partners/scopik.png";
+import logoTcil from "./assets/partners/tcil.png";
+import logoTnskill from "./assets/partners/tnskill.png";
 import footerBg from "./assets/footerbg.webp";
 import footerBgDark from "./assets/footerbgdark.webp";
 import founderImg from "./assets/founder.webp";
@@ -18,22 +18,36 @@ import heroSeminar from "./assets/hero-seminar-speaker.webp";
 import heroLabMayil from "./assets/hero-lab-mayiladuthurai.webp";
 import campusStageGroup from "./assets/campus-stage-group.webp";
 import campusClassroom from "./assets/campus-classroom-session.webp";
+import gallery1 from "./assets/gallery/gallery-1.webp";
+import gallery2 from "./assets/gallery/gallery-2.webp";
+import gallery3 from "./assets/gallery/gallery-3.webp";
+import gallery4 from "./assets/gallery/gallery-4.webp";
+import gallery5 from "./assets/gallery/gallery-5.webp";
+import gallery6 from "./assets/gallery/gallery-6.webp";
+import gallery7 from "./assets/gallery/gallery-7.webp";
 import { MapPin, Phone, Mail, ArrowUp, ArrowRight, Building2, Users, Award, GraduationCap } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
+import AccordionGallery from "./AccordionGallery";
 import { PROGRAMS, ProgramCard, ProgrammeDetailPage } from "./Programmes";
 import { submitApplication } from "./api";
 export { submitApplication } from "./api";
 
 /* ---------- Images (Real campus training & placement photographs) ---------- */
 const HERO_SLIDES = [
-  { src: heroPlacement, label: "Campus placement drives & selection letters" },
   { src: heroLabNagercoil, label: "Hands-on computer & digital labs" },
-  { src: campusStageGroup, label: "University & industry partner programmes" },
-  { src: campusClassroom, label: "Interactive classroom & domain sessions" },
   { src: heroCert, label: "Recognized skill completion certificates" },
   { src: heroSeminar, label: "College seminars & career orientation" },
   { src: heroLabMayil, label: "Practical classroom & workshop batches" },
+];
+const GALLERY_ITEMS = [
+  { image: gallery1, alt: "Trainer distributing study kits to college students" },
+  { image: gallery2, alt: "Interactive student session in college classroom" },
+  { image: gallery3, alt: "Training batch group photograph with mentor" },
+  { image: gallery4, alt: "Campus placement drives & selection letters" },
+  { image: gallery5, alt: "Students participating in classroom training" },
+  { image: gallery6, alt: "University auditorium group with industry partners" },
+  { image: gallery7, alt: "Students practicing in computer lab" },
 ];
 const IMG = {
   hero: heroLabNagercoil,
@@ -905,6 +919,44 @@ export default function App() {
             </article>
           </div>
         </div>
+      </section>
+
+      {/* Campus & Training Gallery */}
+      <section aria-label="Training Gallery" className="mx-auto max-w-6xl px-5 pt-20 pb-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="bg-goldsoft t-gold inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              On-Campus Moments
+            </p>
+            <h2 className="font-display t-ink mt-2 text-3xl font-extrabold sm:text-4xl">
+              Training Gallery
+            </h2>
+          </div>
+          <p className="t-muted hidden max-w-md text-sm sm:block">
+            Glimpses from our practical computer labs, classroom workshops, university seminars, and campus placement drives across Tamil Nadu.
+          </p>
+        </div>
+
+        <AccordionGallery
+          items={GALLERY_ITEMS}
+          defaultIndex={2}
+          expandRatio={0.52}
+          trigger="hover"
+          accentColor="#ffffff"
+          overlayColor="#060010"
+          textColor="#ffffff"
+          grayscale={false}
+          showLabels={false}
+          duration={0.6}
+          ease="power3.out"
+          parallax={0.5}
+          tilt={8}
+          stagger={0.06}
+          height={460}
+          gap={10}
+          radius={16}
+          orientation="horizontal"
+        />
       </section>
 
       {/* Programmes */}
