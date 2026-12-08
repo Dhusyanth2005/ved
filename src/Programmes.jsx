@@ -322,6 +322,59 @@ export const PROGRAMS = [
       eligibility: "Pre-final and Final year students of all academic streams preparing for placement drives.",
     },
   },
+  {
+    id: "competitive-exams",
+    num: "07",
+    t: "Competitive Exams",
+    subtitle: "Government Exam Training",
+    d: "TNPSC, Banking, SSC, UPSC Foundation and other government exam training",
+    tags: ["TNPSC", "Banking", "SSC", "UPSC Foundation", "General Studies"],
+    accent: "#059669",
+    badgeClass: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    icon: (
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+    ),
+    details: {
+      tagline: "Structured government exam training empowering students to crack TNPSC, Banking, SSC, and UPSC Foundation.",
+      about: "Our Government Exam Training programme equips college students and graduates with systematic preparation for state and central government examinations. Combining concept clarity, speed-solving techniques, current affairs analysis, and full-length mock tests, we build strong foundations for public sector careers.",
+      highlights: [
+        "Dedicated coaching for TNPSC Group I, II, II-A, IV & VAO examinations",
+        "Speed math, reasoning, and English drills tailored for IBPS Banking and SSC CGL/CHSL",
+        "UPSC Foundation modules covering Indian Polity, Economy, History, and Geography",
+        "Regular OMR / CBT mock tests, current affairs digests, and interview guidance",
+      ],
+      curriculum: [
+        {
+          title: "TNPSC & Tamil Nadu State Exams",
+          desc: "General Studies, Tamil Eligibility & Scoring, Unit 8 & 9 (Tamil Nadu History, Heritage & Administration), and Aptitude.",
+        },
+        {
+          title: "Banking & SSC Preparation",
+          desc: "Quantitative Aptitude shortcuts, Logical Reasoning, Data Interpretation, Banking Awareness, and General English.",
+        },
+        {
+          title: "UPSC Foundation & General Studies",
+          desc: "NCERT-to-advanced coverage of Indian Polity, Constitution, Economy, Geography, Science & Technology, and CSAT.",
+        },
+        {
+          title: "Current Affairs & Mock Test Series",
+          desc: "Daily news & PIB analysis, state/national schemes, timed practice tests, and performance review sessions.",
+        },
+      ],
+      careers: [
+        "TNPSC Group I, II & IV Civil Services",
+        "Public Sector Bank PO & Clerk (IBPS / SBI)",
+        "SSC CGL, CHSL & Central Government Posts",
+        "UPSC Civil Services & State Administrative Roles",
+        "Railway (RRB) & Insurance Sector Officers",
+      ],
+      duration: "Flexible batch schedules tailored to college timetables",
+      eligibility: "College students and graduates aspiring for TNPSC, Banking, SSC, UPSC, and other competitive government examinations.",
+    },
+  },
 ];
 
 /* ---------- Programme Card (for 6-Card Grid) ---------- */

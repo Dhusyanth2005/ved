@@ -18,7 +18,6 @@ import heroSeminar from "./assets/hero-seminar-speaker.webp";
 import heroLabMayil from "./assets/hero-lab-mayiladuthurai.webp";
 import campusStageGroup from "./assets/campus-stage-group.webp";
 import campusClassroom from "./assets/campus-classroom-session.webp";
-import gallery1 from "./assets/gallery/gallery-1.webp";
 import gallery2 from "./assets/gallery/gallery-2.webp";
 import gallery3 from "./assets/gallery/gallery-3.webp";
 import gallery4 from "./assets/gallery/gallery-4.webp";
@@ -41,7 +40,6 @@ const HERO_SLIDES = [
   { src: heroLabMayil, label: "Practical classroom & workshop batches" },
 ];
 const GALLERY_ITEMS = [
-  { image: gallery1, alt: "Trainer distributing study kits to college students" },
   { image: gallery2, alt: "Interactive student session in college classroom" },
   { image: gallery3, alt: "Training batch group photograph with mentor" },
   { image: gallery4, alt: "Campus placement drives & selection letters" },
@@ -142,7 +140,6 @@ function Marquee({ items, speed = 32 }) {
 
 const PROGRAM_OPTIONS = [
   ...PROGRAMS.map((p) => p.t),
-  "TNPSC",
   "Corporate training & upskilling",
   "Entrepreneurship development",
   "Other",
@@ -156,7 +153,14 @@ const MENU_ITEMS = [
   { label: "Contact", ariaLabel: "Contact us", link: "#contact" },
 ];
 
+const LinkedInIcon = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+  </svg>
+);
+
 const SOCIAL_ITEMS = [
+  { label: "LinkedIn", link: "https://www.linkedin.com/in/ved-agency-336072455/" },
   { label: "+91 70107 64587", link: "tel:+917010764587" },
   { label: "veera.ved444@gmail.com", link: "mailto:veera.ved444@gmail.com" },
   { label: "veera.balumvb@gmail.com", link: "mailto:veera.balumvb@gmail.com" },
@@ -721,10 +725,22 @@ export default function App() {
                   <p className="text-xs text-amber-200 font-medium">
                     B.Tech. IT • 14+ Years (Academic & Training)
                   </p>
-                  <p className="text-xs text-slate-300 flex items-center gap-1.5 mt-2">
-                    <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>Virudhunagar, Tamil Nadu</span>
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs text-slate-300 flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span>Virudhunagar, Tamil Nadu</span>
+                    </p>
+                    <a
+                      href="https://www.linkedin.com/in/ved-agency-336072455/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="VED Agency on LinkedIn"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md border border-white/20 hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-colors"
+                    >
+                      <LinkedInIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>LinkedIn</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -802,9 +818,9 @@ export default function App() {
               <div className="mx-auto mb-2 sm:mb-3 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-goldsoft t-gold">
                 <GraduationCap className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">6 Tracks</p>
+              <p className="font-display t-ink text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">7 Tracks</p>
               <p className="font-display t-gold text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">Specialized Tracks</p>
-              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">Logistics, EXIM, Tech & Employability</p>
+              <p className="t-muted text-[11px] sm:text-xs mt-1 leading-snug">Tech, Govt Exams &amp; Employability</p>
             </div>
           </div>
         </div>
@@ -967,7 +983,7 @@ export default function App() {
             <h2 className="font-display t-ink mt-2 text-3xl font-extrabold sm:text-4xl">Programmes students can join</h2>
           </div>
           <p className="t-muted max-w-md text-sm">
-            Six specialized training streams designed for university, college and vocational students to build immediate day-one job readiness.
+            Seven specialized training streams designed for university, college and vocational students to build immediate day-one job and exam readiness.
           </p>
         </div>
 
@@ -1114,7 +1130,7 @@ export default function App() {
             
             {/* Col 1: VED Agency Brand Info */}
             <div className="space-y-4">
-              <Logo dark={dark} className="h-20 sm:h-24 md:h-28 w-auto object-contain" />
+              <Logo dark={dark} className="h-28 sm:h-32 md:h-36 w-auto object-contain" />
               <p className="t-muted text-xs leading-relaxed">
                 Empowering students, colleges, and university partners across Tamil Nadu with market-driven technical, industrial, and soft-skills training.
               </p>
@@ -1202,7 +1218,7 @@ export default function App() {
             {/* Col 3: All 6 Specialized Programmes */}
             <div>
               <p className="font-display t-ink text-sm font-bold uppercase tracking-wider mb-4 border-b bd-line pb-2 flex items-center justify-between">
-                <span>Programmes (6 Tracks)</span>
+                <span>Programmes (7 Tracks)</span>
                 <span className="text-[10px] t-gold font-mono">02</span>
               </p>
               <ul className="space-y-2 text-sm">
@@ -1242,6 +1258,17 @@ export default function App() {
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-brand shrink-0" />
                   <a href="mailto:veera.ved444@gmail.com" className="hover:t-brand transition-colors break-all">veera.ved444@gmail.com</a>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <LinkedInIcon className="w-4 h-4 text-brand shrink-0" />
+                  <a
+                    href="https://www.linkedin.com/in/ved-agency-336072455/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:t-brand transition-colors font-medium"
+                  >
+                    LinkedIn – VED Agency
+                  </a>
                 </div>
               </div>
             </div>
