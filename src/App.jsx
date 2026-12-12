@@ -11,19 +11,18 @@ import logoTnskill from "./assets/partners/tnskill.png";
 import footerBg from "./assets/footerbg.webp";
 import footerBgDark from "./assets/footerbgdark.webp";
 import founderImg from "./assets/founder.webp";
-import heroLabNagercoil from "./assets/hero-lab-nagercoil.webp";
 import heroPlacement from "./assets/hero-placement-interview.webp";
 import heroCert from "./assets/hero-certificate-ceremony.webp";
 import heroSeminar from "./assets/hero-seminar-speaker.webp";
 import heroLabMayil from "./assets/hero-lab-mayiladuthurai.webp";
 import campusStageGroup from "./assets/campus-stage-group.webp";
-import campusClassroom from "./assets/campus-classroom-session.webp";
 import gallery2 from "./assets/gallery/gallery-2.webp";
 import gallery3 from "./assets/gallery/gallery-3.webp";
 import gallery4 from "./assets/gallery/gallery-4.webp";
-import gallery5 from "./assets/gallery/gallery-5.webp";
 import gallery6 from "./assets/gallery/gallery-6.webp";
 import gallery7 from "./assets/gallery/gallery-7.webp";
+import gallery8 from "./assets/gallery/gallery-8.webp";
+import gallery9 from "./assets/gallery/gallery-9.webp";
 import { MapPin, Phone, Mail, ArrowUp, ArrowRight, Building2, Users, Award, GraduationCap } from "lucide-react";
 import StaggeredMenu from "./StaggeredMenu";
 import ThemeSwitch from "./ThemeSwitch";
@@ -34,7 +33,7 @@ export { submitApplication } from "./api";
 
 /* ---------- Images (Real campus training & placement photographs) ---------- */
 const HERO_SLIDES = [
-  { src: heroLabNagercoil, label: "Hands-on computer & digital labs" },
+  { src: gallery9, label: "Interactive commerce & GST training" },
   { src: heroCert, label: "Recognized skill completion certificates" },
   { src: heroSeminar, label: "College seminars & career orientation" },
   { src: heroLabMayil, label: "Practical classroom & workshop batches" },
@@ -43,25 +42,26 @@ const GALLERY_ITEMS = [
   { image: gallery2, alt: "Interactive student session in college classroom" },
   { image: gallery3, alt: "Training batch group photograph with mentor" },
   { image: gallery4, alt: "Campus placement drives & selection letters" },
-  { image: gallery5, alt: "Students participating in classroom training" },
   { image: gallery6, alt: "University auditorium group with industry partners" },
   { image: gallery7, alt: "Students practicing in computer lab" },
+  { image: gallery8, alt: "Naan Mudhalvan Income Tax and GST classroom session" },
+  { image: gallery9, alt: "Interactive commerce and GST training session" },
 ];
 const IMG = {
-  hero: heroLabNagercoil,
+  hero: heroLabMayil,
   corporate: campusStageGroup,
   scheme: heroLabMayil,
-  soft: campusClassroom,
+  soft: gallery9,
   entre: heroCert,
   career: heroPlacement,
-  cta: heroLabNagercoil,
+  cta: gallery8,
 };
 
 /* ---------- Content ---------- */
 const SERVICES = [
   { t: "Corporate training & upskilling", d: "Hands-on workshops that keep teams current with the tools and practices their industry uses today.", pts: ["Role-based workshops for staff and trainees", "On-site or at partner centres", "Assessments and completion certificates"], img: campusStageGroup },
   { t: "Government scheme implementation", d: "Worked in Naan Mudhalvan and government exam training for Banking, SSC, TNPSC, UPSC Foundation, and other competitive exams.", pts: ["Naan Mudhalvan projects", "Banking, SSC & TNPSC prep", "UPSC Foundation & competitive exams"], img: heroLabMayil },
-  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: campusClassroom },
+  { t: "Soft skills & personality development", d: "Communication, confidence and interview readiness for first-time job seekers.", pts: ["Spoken English and presentation practice", "Group discussion and mock interviews", "Workplace etiquette and teamwork"], img: gallery9 },
   { t: "Entrepreneurship development", d: "From idea to first customer: planning, costing, registrations and pitching.", pts: ["Business idea validation", "Costing, pricing and basic finance", "Registrations, schemes and funding routes"], img: heroCert },
   { t: "Career counselling & job placement", d: "One-to-one guidance and employer connections that turn a certificate into a job.", pts: ["Course and career path guidance", "Resume and profile building", "Employer introductions and drives"], img: heroPlacement },
 ];
